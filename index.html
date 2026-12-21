@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F8F9FA">
+<meta name="theme-color" content="#0F032C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Deutsch A1">
@@ -12,135 +12,105 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <title>الألماني A1 — Menschen · جوته القاهرة</title>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
-<link rel="preload" href="cairo-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="jakarta-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=56a7b156">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="preload" href="fonts/readex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=e821da5d">
 </head>
 <body>
 <div id="home">
   <header class="hbar">
-    <div class="brand">
-      <div class="brandmark">A1</div>
-      <div>
-        <b>الألماني · A1</b>
-        <span>منهج Menschen · ترتيب جوته القاهرة</span>
-      </div>
-    </div>
-    <div class="hactions">
-      <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <button class="iconbtn" id="installBtn" aria-label="تثبيت على الشاشة الرئيسية" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></button>
-    </div>
+    <a class="cnlogo" href="#" onclick="return false">
+      <span class="cnmark">A1</span>
+      <span class="cntxt"><b>Deutsch A1</b><i>Menschen · جوته القاهرة</i></span>
+    </a>
+    <nav class="cnnav">
+      <a href="#" class="on">الرئيسية</a>
+      <a href="#" id="navVocab">كلماتي</a>
+    </nav>
+    <button class="cncta" id="startBtn2">ابدأ الدرس</button>
+    <button class="iconbtn" id="installBtn" aria-label="تثبيت على الشاشة الرئيسية" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></button>
   </header>
 
-  <div class="hwrap">
-    <section class="hero">
-      <div class="hero-media">
-        <svg viewBox="0 0 780 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="برلين بالليل">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2A1F4C"/><stop offset=".55" stop-color="#191131"/><stop offset="1" stop-color="#100A22"/>
-            </linearGradient>
-            <radialGradient id="moonGlow"><stop offset="0" stop-color="#FFE9C0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9C0" stop-opacity="0"/></radialGradient>
-            <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFC24B" stop-opacity=".55"/><stop offset="1" stop-color="#FFC24B" stop-opacity="0"/></radialGradient>
-            <linearGradient id="gateUp" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFB020" stop-opacity="0"/><stop offset="1" stop-color="#FFB020" stop-opacity=".28"/>
-            </linearGradient>
-          </defs>
-          <rect width="780" height="400" fill="url(#sky)"/>
-          <circle cx="648" cy="82" r="78" fill="url(#moonGlow)"/>
-          <circle cx="648" cy="82" r="24" fill="#FFEBC8" opacity=".92"/>
-          <g fill="#F5F0FB" opacity=".55">
-            <circle cx="96" cy="60" r="2"/><circle cx="180" cy="34" r="1.6"/><circle cx="268" cy="74" r="1.4"/>
-            <circle cx="352" cy="40" r="1.8"/><circle cx="470" cy="30" r="1.5"/><circle cx="560" cy="66" r="1.3"/>
-            <circle cx="716" cy="140" r="1.6"/><circle cx="40" cy="120" r="1.3"/>
-          </g>
-          <g fill="#1B1336">
-            <rect x="0" y="238" width="120" height="66"/><rect x="128" y="252" width="70" height="52"/>
-            <rect x="700" y="244" width="80" height="60"/>
-          </g>
-          <g fill="#FFC24B" opacity=".5">
-            <rect x="22" y="256" width="6" height="8"/><rect x="44" y="256" width="6" height="8"/>
-            <rect x="66" y="272" width="6" height="8"/><rect x="146" y="266" width="5" height="7"/>
-            <rect x="716" y="262" width="6" height="8"/><rect x="742" y="262" width="6" height="8"/>
-          </g>
-          <g>
-            <rect x="352" y="300" width="316" height="10" fill="#0B0716"/>
-            <rect x="356" y="192" width="308" height="26" rx="3" fill="#0A0714"/>
-            <rect x="392" y="170" width="236" height="24" rx="3" fill="#0A0714"/>
-            <g fill="#0A0714">
-              <rect x="366" y="218" width="22" height="84"/><rect x="408" y="218" width="22" height="84"/>
-              <rect x="450" y="218" width="22" height="84"/><rect x="492" y="218" width="22" height="84"/>
-              <rect x="534" y="218" width="22" height="84"/><rect x="576" y="218" width="22" height="84"/>
-              <rect x="618" y="218" width="22" height="84"/>
-            </g>
-            <rect x="352" y="300" width="316" height="56" fill="url(#gateUp)"/>
-            <g fill="#0A0714">
-              <rect x="470" y="152" width="86" height="18" rx="4"/>
-              <path d="M474 152c2-12 8-16 14-16s10 6 10 16z"/><path d="M494 152c2-14 8-18 14-18s10 6 10 18z"/>
-              <path d="M514 152c2-12 8-16 14-16s10 6 10 16z"/><path d="M534 152c2-10 7-14 12-14s9 5 9 14z"/>
-            </g>
-          </g>
-          <g>
-            <ellipse cx="150" cy="286" rx="46" ry="40" fill="#1E1638"/>
-            <ellipse cx="196" cy="296" rx="34" ry="30" fill="#241B41"/>
-            <ellipse cx="118" cy="300" rx="30" ry="26" fill="#1A1330"/>
-            <ellipse cx="150" cy="252" rx="30" ry="24" fill="#2B2148" opacity=".7"/>
-          </g>
-          <circle cx="112" cy="212" r="46" fill="url(#lampGlow)"/>
-          <rect x="108" y="212" width="5" height="90" fill="#241B41"/>
-          <path d="M104 212h14l-7-12z" fill="#FFC24B"/>
-          <ellipse cx="112" cy="330" rx="70" ry="14" fill="#FFC24B" opacity=".12"/>
-          <g stroke="#3C3168" stroke-width="4" fill="none" stroke-linecap="round">
-            <circle cx="248" cy="330" r="16"/><circle cx="300" cy="330" r="16"/>
-            <path d="M248 330l20-26h24l8 26M268 304l16 26M292 304l-8-14"/>
-          </g>
-          <rect x="0" y="330" width="780" height="70" fill="#0B0716"/>
-          <rect x="0" y="330" width="780" height="3" fill="#241B41"/>
-          <g opacity=".9">
-            <rect x="52" y="56" width="104" height="58" rx="20" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".2"/>
-            <path d="M78 114l-8 14 20-12z" fill="#FFFFFF" fill-opacity=".09"/>
-            <rect x="70" y="76" width="66" height="6" rx="3" fill="#FFFFFF" fill-opacity=".22"/>
-            <rect x="70" y="90" width="42" height="6" rx="3" fill="#FFFFFF" fill-opacity=".14"/>
-            <rect x="196" y="18" width="76" height="42" rx="16" fill="#FF8A1F" fill-opacity=".16" stroke="#FF8A1F" stroke-opacity=".45"/>
-            <rect x="210" y="32" width="48" height="5" rx="2.5" fill="#FF8A1F" fill-opacity=".55"/>
-          </g>
-        </svg>
-      </div>
-      <div class="hero-body">
-        <div class="hbadges">
-          <span class="hbadge solid">الدرس ١ من ٢٤</span>
-          <span class="hbadge violet">A1.1</span>
-          <span class="hbadge">٣٠ دقيقة</span>
-        </div>
-        <h1 class="de" dir="ltr">Hallo! Ich bin Nicole</h1>
-        <p class="sub">التحيات والتعريف بالنفس</p>
-        <div class="hprog"><i id="pFill"></i></div>
-        <p class="hmeta" id="pText">لسه ما بدأتش</p>
-        <button class="btn" id="startBtn">ابدأ الدرس الأول</button>
-      </div>
-    </section>
-
-    <button class="slimrow" id="vocabBtn"><span>📚 كل كلمات الدروس</span><span class="chev">›</span></button>
-
-    <section class="sec">
-      <div class="lrows" id="lgrid"></div>
-    </section>
-
-    <div class="install" id="installBar">
-      <div>
-        <b>ضيفه على شاشة موبايلك</b>
-        <p>يفتح أوفلاين من غير نت، وأسرع بكتير.</p>
-      </div>
-      <button class="btn sm" id="installGo">ضيف</button>
+  <section class="cnhero">
+    <div class="cnhero-media">
+      <img src="bild-scene.jpg" alt="اتنين بيتقابلوا قدام كافيه في شارع في برلين بالليل" width="900" height="600">
     </div>
+    <div class="cnhero-body">
+      <div class="hbadges">
+        <span class="hbadge solid">الدرس ١ من ٢٤</span>
+        <span class="hbadge violet">A1.1</span>
+        <span class="hbadge">٣٠ دقيقة</span>
+      </div>
+      <h1 class="de" dir="ltr">Hallo! Ich bin Nicole</h1>
+      <p class="sub">التحيات والتعريف بالنفس — أول درس في منهج Menschen</p>
+      <div class="cnhero-btns">
+        <button class="cnbtn grad" id="startBtn">ابدأ الدرس الأول</button>
+        <button class="cnlink" id="browseBtn">تصفح الدروس <span aria-hidden="true">‹</span></button>
+      </div>
+      <div class="hprog"><i id="pFill"></i></div>
+      <p class="hmeta" id="pText">لسه ما بدأتش</p>
+    </div>
+  </section>
 
-    <p class="hfoot">
-      منهج <span class="de">Menschen A1</span> · ترتيب كورس جوته القاهرة<br>
-      A1.1 = الدروس ١–٨ · A1.2 = ٩–١٦ · A1.3 = ١٧–٢٤<br>
-      بيشتغل أوفلاين بعد أول فتح
-    </p>
-  </div>
+  <section class="cnfeats" id="feats">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F44336"/><stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs></svg>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></span><b>نطق مسموع</b></div>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5h.01"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M5.5 12.2a9.5 9.5 0 0 1 13 0"/><path d="M2.5 9a14 14 0 0 1 19 0"/></svg></span><b>يشتغل أوفلاين</b></div>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>٣٠ دقيقة يوميًا</b></div>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h7M8 11h7"/></svg></span><b>٢٤ درس</b></div>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 9-9a2.1 2.1 0 0 0-3-3l-9 9z"/><path d="M14 6l4 4"/></svg></span><b>تمارين متنوعة</b></div>
+    <div class="cnitem"><span class="cnico"><svg viewBox="0 0 24 24" fill="none" stroke="url(#cg)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>على شاشة موبايلك</b></div>
+  </section>
+  <section class="cncats">
+    <a class="cncat" href="#" id="cat1">
+      <b>التحيات والتعريف</b>
+      <p>تسلّم وتعرّف نفسك: <em>الاسم، البلد، اللغة،</em> والوداع في أول دقيقة.</p>
+    </a>
+    <a class="cncat" href="#" id="cat2">
+      <b>الأرقام والوقت</b>
+      <p>التليفون والساعة والمواعيد وأيام الأسبوع، من غير ما تفكر كتير.</p>
+    </a>
+    <a class="cncat" href="#" id="cat3">
+      <b>العيلة والشغل</b>
+      <p>أفراد عيلتك، شغلك، والكلمات اللي بتستخدمها <em>كل يوم</em>.</p>
+    </a>
+    <a class="cncat" href="#" id="cat4">
+      <b>في المدينة</b>
+      <p>الأماكن والاتجاهات والمواصلات، وإزاي تسأل وتفهم الرد.</p>
+    </a>
+  </section>
+
+
+  <section class="cnrows" id="lgrid"></section>
+
+  <section class="cnband" id="installBar">
+    <h2>منهج جوته القاهرة كامل</h2>
+    <p><span class="de" dir="ltr">Menschen A1</span> — A1.1 الدروس ١–٨ · A1.2 ٩–١٦ · A1.3 ١٧–٢٤</p>
+    <button class="cnbtn grad" id="installGo">ضيفه على شاشة موبايلك</button>
+    <p class="cnsmall">يفتح أوفلاين من غير نت، وأسرع بكتير.</p>
+  </section>
+
+  <section class="cnfaq">
+    <h2>أسئلة سريعة</h2>
+    <details class="cnq"><summary>الموقع بيشتغل من غير نت؟</summary><p>أيوه. بعد أول فتح، الدرس والكلمات والصور بتتحفظ على موبايلك، وتقدر تذاكر من غير إنترنت.</p></details>
+    <details class="cnq"><summary>إزاي أذاكر الدرس؟</summary><p>ابدأ بكلمات الدرس: اسمع الكلمة، كررها، وبص على الرسمة اللي بتوضح الموقف. بعدها الجمل، وبعدها القواعد، وفي الآخر التمارين.</p></details>
+    <details class="cnq"><summary>الترتيب ده إيه؟</summary><p>نفس ترتيب كورس جوته القاهرة: <span class="de" dir="ltr">A1.1</span> = الدروس ١–٨، <span class="de" dir="ltr">A1.2</span> = ٩–١٦، <span class="de" dir="ltr">A1.3</span> = ١٧–٢٤، على منهج <span class="de" dir="ltr">Menschen A1</span>.</p></details>
+  </section>
+
+  <footer class="cnfoot">
+    <div class="cnflinks">
+      <a href="#" onclick="return false">الرئيسية</a>
+      <a href="#" id="footVocab">كلمات الدروس</a>
+      <a href="#" onclick="return false">المنهج</a>
+      <a href="#" onclick="return false">عن الموقع</a>
+      <a href="#" id="themeBtn">الوضع الليلي</a>
+    </div>
+    <p>Deutsch A1 · Menschen · جوته القاهرة — كل الحقوق محفوظة</p>
+  </footer>
 </div>
 <section id="vocab" hidden style="padding:0 20px 40px;max-width:520px;margin:0 auto">
   <div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px">
@@ -245,11 +215,7 @@
 </main>
 </div>
 <div class="sheet" id="sheet"><b id="shW"></b><p id="shA" style="margin:6px 0 14px;color:var(--muted)"></p><button class="btn" onclick="hideSheet()">تمام</button></div>
-<script src="lesson.js?v=b9b5493d"></script>
-<script src="app.js?v=ac083da8"></script>
-<script src="app.js?v=ac083da8"></script>
-<script src="app.js?v=ac083da8"></script>
-<script src="app.js?v=ac083da8"></script>
-<script src="app.js?v=ac083da8"></script>
+<script src="lesson.js?v=6411b54a"></script>
+<script src="app.js?v=f9046a7c"></script>
 </body>
 </html>

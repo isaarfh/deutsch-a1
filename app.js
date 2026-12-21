@@ -52,41 +52,45 @@
       'linear-gradient(155deg,#6B3A1F,#2A1206)','linear-gradient(155deg,#2E4B2A,#0E1A0C)',
       'linear-gradient(155deg,#5C1F3A,#26060F)','linear-gradient(155deg,#2A3A6B,#0B1026)'];
     var ROWS = [
-      ['A1.1', 'الدروس ١–٨', 1, 8],
+      ['A1.1', 'الدروس ١–٨', 0, 8],
       ['A1.2', 'الدروس ٩–١٦', 8, 16],
       ['A1.3', 'الدروس ١٧–٢٤', 16, 24]
     ];
     ROWS.forEach(function (R) {
+      var sec = document.createElement('section');
+      sec.className = 'cnrow';
       var head = document.createElement('div');
-      head.className = 'rowhead';
+      head.className = 'cnrowhead';
       head.innerHTML = '<b>' + R[0] + '</b><span>' + R[1] + '</span>';
-      grid.appendChild(head);
+      sec.appendChild(head);
       var row = document.createElement('div');
-      row.className = 'lgrid';
-      grid.appendChild(row);
+      row.className = 'cnscroll';
+      sec.appendChild(row);
       for (var i = R[2]; i < R[3]; i++) {
         var L = LESSONS[i]; if (!L) continue;
         var n = i + 1, open = n === 1;
-        if (open) continue;                      /* lesson 1 lives in the hero */
         var b = document.createElement('button');
-        b.className = 'poster soon';
+        b.className = 'cnposter' + (open ? ' live' : '');
         var cardTitle = L[0].replace(/\s*…/g, '').replace(/\s+([!?.,])/g, '$1').trim();
+        var artStyle = open
+          ? 'background-image:url(bild-scene.jpg);background-size:cover;background-position:50% 38%'
+          : 'background:' + ART[i % ART.length];
         b.innerHTML =
-          '<div class="part" style="background:' + ART[i % ART.length] + '">' +
-            '<span class="lvl">' + L[2] + '</span>' +
-            '<span class="big">' + n + '</span>' +
-            '<span class="state">قريبًا</span>' +
+          '<div class="cnp-art" style="' + artStyle + '">' +
+            (open ? '' : '<span class="cnp-num">' + n + '</span>') +
+            '<span class="cnp-badge">' + L[2] + '</span>' +
+            '<span class="cnp-state">' + (open ? 'متاح' : 'قريبًا') + '</span>' +
           '</div>' +
-          '<div class="pt" dir="ltr" style="white-space:normal;display:block;-webkit-line-clamp:none;overflow:visible;overflow-wrap:break-word;hyphens:none">' + cardTitle + '</div>' +
-          '<div class="pa">' + L[1] + '</div>';
-        b.addEventListener('click', function () {
+          '<div class="cnp-title" dir="ltr">' + cardTitle + '</div>' +
+          '<div class="cnp-ar">' + L[1] + '</div>';
+        b.addEventListener('click', open ? function () { openLesson(); } : function () {
           toast('الدرس ده لسه مش جاهز — الدرس الأول جاهز كامل.');
         });
         row.appendChild(b);
       }
+      grid.appendChild(sec);
     });
   }
-
 
   /* ---------- home numbers ---------- */
   function paintHome() {
@@ -133,6 +137,12 @@
   window.openLesson = openLesson;
 
   if ($('startBtn')) $('startBtn').addEventListener('click', function () { openLesson(); });
+  if ($('startBtn2')) $('startBtn2').addEventListener('click', function () { openLesson(); });
+  if ($('browseBtn')) $('browseBtn').addEventListener('click', function () {
+    var el = document.querySelector('.cnrow'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  if ($('navVocab')) $('navVocab').addEventListener('click', function (e) { e.preventDefault(); openVocab(); });
+  if ($('footVocab')) $('footVocab').addEventListener('click', function (e) { e.preventDefault(); openVocab(); });
   if ($('rescueBtn')) $('rescueBtn').addEventListener('click', function () {
     openLesson(2);
     setTimeout(function () { toast('وضع الإنقاذ: التحيات (٢) → الجملة (٤) → النطق (٧)'); }, 300);

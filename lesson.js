@@ -2,6 +2,7 @@
 var ART_SCENE = "<div class=\"scenewrap\"><img src=\"bild-scene.jpg\" alt=\"اتنين بيتقابلوا قدام كافيه في شارع في برلين بالليل\" width=\"900\" height=\"600\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\"><button class=\"hot\" data-say=\"Guten Tag!\" aria-label=\"Guten Tag!\" style=\"left:33%;top:16%;width:15%;height:55%\"></button><button class=\"hot\" data-say=\"Wie heißt du?\" aria-label=\"Wie heißt du?\" style=\"left:52%;top:25%;width:15%;height:52%\"></button><button class=\"hot\" data-say=\"das Fenster\" aria-label=\"das Fenster\" style=\"left:2%;top:2%;width:30%;height:70%\"></button><button class=\"hot\" data-say=\"die Lampe\" aria-label=\"die Lampe\" style=\"left:69%;top:20%;width:9%;height:24%\"></button><button class=\"hot\" data-say=\"der Mond\" aria-label=\"der Mond\" style=\"left:86%;top:2%;width:10%;height:12%\"></button><button class=\"hot\" data-say=\"die Straße\" aria-label=\"die Straße\" style=\"left:0%;top:88%;width:100%;height:12%\"></button></div>";
 var ART_WORDS = {"Guten Tag": "bild-w01.jpg", "Guten Morgen": "bild-w02.jpg", "Guten Abend": "bild-w03.jpg", "Tschüss": "bild-w04.jpg", "Hallo": "bild-w05.jpg", "Ich heiße …": "bild-w06.jpg", "Wie heißt du?": "bild-w07.jpg", "Wie heißen Sie?": "bild-w08.jpg", "Woher kommst du?": "bild-w09.jpg", "Ich komme aus …": "bild-w10.jpg", "kommen": "bild-w11.jpg", "aus": "bild-w12.jpg", "Ägypten": "bild-w13.jpg", "Deutschland": "bild-w14.jpg"};
 
+var BOOTING = true;
 /* ===== Lektion 1: tabs (كلمات / الجمل / القواعد) + exercises + tappable scene ===== */
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -431,7 +432,7 @@ function setTab(k) {
     nb.textContent = i < TABS.length - 1 ? 'التالي: ' + NAMES[TABS[i + 1]] : 'رجعت لأول تاب: كلمات الدرس';
     nb.onclick = function () { setTab(TABS[(i + 1) % TABS.length]); window.scrollTo(0, 0); };
   }
-  try { history.replaceState(null, '', '#lektion-1/' + k); } catch (e) { }
+  if (!BOOTING) { try { history.replaceState(null, '', '#lektion-1/' + k); } catch (e) { } }
   window.scrollTo(0, 0);
 }
 var HASH_TAB = ((location.hash || '').match(/lektion-1\/(w|s|g)/) || [])[1] || null;
@@ -468,6 +469,7 @@ window.renderVocab = function () { paintProgress(); };
   var m = (location.hash || '').match(/lektion-1\/(w|s|g)/);
   setTab(m ? m[1] : 'w');
   paintProgress();
+  BOOTING = false;
 })();
 
 /* ---------- listen-through ---------- */
