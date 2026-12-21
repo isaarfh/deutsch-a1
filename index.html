@@ -235,7 +235,8 @@
   <div class="answer" id="ans"></div>
   <div class="blocks" id="pool"></div>
   <div class="fb" id="fb4"></div>
-  <button class="btn" onclick="checkBlocks()">تحقّق</button>
+  <button class="btn" id="chk4" onclick="checkBlocks()">تحقّق</button>
+  <button class="btn" id="next4" hidden onclick="go(5)" style="margin-top:10px">التالي: جملة كاملة</button>
   <details class="why" open><summary>ليه الشكل ده؟</summary><p>الفعل الألماني بيروح المركز التاني، وده أصعب حاجة على العربي. البلوكات بتخليك تحس بمكان الفعل بإيدك بدل ما تحفظ قاعدة. ده أحسن حاجة في Duolingo، ونقلناها هنا بالحرف.</p></details>
 </section>
 <!-- ============ 5: TEXT TAP ============ -->
@@ -333,7 +334,8 @@
     <b >الدرس الجاي: <span dir="ltr" style="display:inline-block">Lektion 2</span></b>
     <p style="margin:6px 0 0;color:var(--muted)">الأرقام من ٠ لـ ٢٠، والحروف كاملة، وأول محادثة في مكتب. نفس الشكل، عشر دقايق.</p>
   </div>
-  <button class="btn" onclick="restart()">أعيد من الأول</button>
+  <button class="btn" onclick="goHome()">ارجع للرئيسية</button>
+  <button class="btn ghost" onclick="restart()" style="margin-top:10px">أعيد الدرس من الأول</button>
   <p class="note" style="text-align:center;margin-top:14px">اتبنى على تصميم «أحسن منصة لكل حاجة»:<br><span dir="ltr" style="display:inline-block">Duolingo · Babbel · Memrise · LingQ · Clozemaster · Speechling · Anki</span></p>
 </section>
 </main>
@@ -434,6 +436,8 @@ function checkBlocks(){
   if(got.join(' ')===TARGET.join(' ')){
     fb.className='fb ok';fb.textContent='✓ صح! Ich komme aus Ägypten. — الفعل komme في المكان التاني.';
     say(TARGET.join(' '));st.sent++;save();
+    var nx=document.getElementById('next4');
+    if(nx){nx.hidden=false;nx.scrollIntoView({block:'center',behavior:'smooth'});}
   }else{
     fb.className='fb bad';fb.textContent='مش لسه. افتكر: الفعل (komme) بيجي بعد اللي بيعمل الحاجة على طول.';
   }
