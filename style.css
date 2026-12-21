@@ -391,9 +391,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .scene .hot circle,.scene .hot rect{transition:opacity .15s}
 
 /* ---------- word cards with their own drawing ---------- */
-.wpic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--card2);
+.wpic{flex:0 0 58px;width:58px;height:58px;border-radius:14px;background:var(--card2);
   border:2px solid var(--edge);display:grid;place-items:center;overflow:hidden}
-.wico{width:38px;height:38px;display:block}
+.wico{width:100%;height:100%;display:block}
 .wcard .slowwrap{display:flex;gap:6px;margin-inline-start:auto}
 .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
 .flag em{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;font-style:normal}
