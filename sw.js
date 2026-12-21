@@ -1,4 +1,4 @@
-var CACHE = 'deutsch-a1-v16';
+var CACHE = 'deutsch-a1-v17';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'lesson.js', 'manifest.webmanifest',
   'cairo-arabic-400.woff2', 'cairo-latin-400.woff2',
   'jakarta-latin-400.woff2',
