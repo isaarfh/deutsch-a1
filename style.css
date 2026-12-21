@@ -293,3 +293,16 @@ details.why p:first-of-type{margin-top:10px}
 .wcard .ar{font-size:13px;color:var(--muted);margin-top:3px}
 .wcard .spk{margin-inline-start:auto;font-size:19px}
 .wcard .tx{flex:1;min-width:0}
+
+/* chips must show every screen */
+.chips{flex-wrap:wrap;overflow-x:visible;gap:4px}
+.chip{width:22px;height:20px;border-radius:6px;font-size:11px}
+/* listening highlight */
+.wcard.on{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,140,0,.25);background:var(--card2)}
+.wcard.on .de{color:var(--amber)}
+
+html,body{max-width:100%;overflow-x:hidden}
+#vocab{box-sizing:border-box}
+.wcard .de{overflow-wrap:anywhere}
+.chips{gap:3px}
+.chip{width:21px}

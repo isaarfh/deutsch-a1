@@ -116,7 +116,7 @@
         <p class="sub">التحيات والتعريف بالنفس — أول درس في منهج <span class="de">Menschen A1</span>، بنفس ترتيب كورس جوته القاهرة.</p>
         <div class="cta">
           <button class="btn" id="startBtn">ابدأ الدرس الأول</button>
-          <button class="btn ghost" id="rescueBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> درس الإنقاذ · خمس دقايق</button>
+          <button class="btn ghost" id="rescueBtn">مراجعة سريعة · خمس دقايق</button>
         </div>
       </div>
     </section>
@@ -160,12 +160,13 @@
     </p>
   </div>
 </div>
-<section id="vocab" hidden>
-  <div style="display:flex;align-items:center;gap:8px;margin:0 0 6px">
+<section id="vocab" hidden style="padding:0 16px 40px;max-width:520px;margin:0 auto">
+  <div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px">
     <button class="backbtn" onclick="goHome()" aria-label="رجوع">›</button>
     <h2 style="margin:0;font-size:20px">كلمات الدروس</h2>
   </div>
   <p class="note">دوس على أي كلمة تسمعها في أي وقت.</p>
+  <button class="btn" id="playVocab">▶️ اسمع الدرس</button>
   <div id="vocabList"></div>
 </section>
 <div class="toast" id="toast"></div>
@@ -184,30 +185,15 @@
 <!-- ============ 1: أول تحية ============ -->
 <section class="scr on" data-i="0">
   <span class="pill">كلمات الدرس</span>
-  <h2 style="margin-top:8px">التحيات</h2>
-  <p class="note">دوس على الكلمة تسمعها، وكرّرها بصوت عالي.</p>
-  <div class="wlist" data-study="0"></div>
+  <h2 style="margin-top:8px">كلمات الدرس الأول</h2>
+  <p class="note">دوس على أي كلمة تسمعها، أو اسمعهم كلهم ورا بعض.</p>
+  <button class="btn" id="playStudy">▶️ اسمع الدرس</button>
+  <div style="height:12px"></div>
+  <div id="studyList"></div>
   <button class="btn" onclick="go(1)">التالي</button>
 </section>
 
 <section class="scr" data-i="1">
-  <span class="pill">كلمات الدرس</span>
-  <h2 style="margin-top:8px">تعرّف بنفسك</h2>
-  <p class="note">دوس واسمع، وبعدين قولها لنفسك.</p>
-  <div class="wlist" data-study="1"></div>
-  <button class="btn" onclick="go(2)">التالي</button>
-</section>
-
-<section class="scr" data-i="2">
-  <span class="pill">كلمات الدرس</span>
-  <h2 style="margin-top:8px">إنت منين؟</h2>
-  <p class="note">دوس واسمع. جملة «أنا من …» هتستخدمها كتير.</p>
-  <div class="wlist" data-study="2"></div>
-  <button class="btn" onclick="go(3)">التالي</button>
-</section>
-
-<!-- ============ 1: أول تحية ============ -->
-<section class="scr" data-i="3">
   <p class="lead" style="margin-top:0">أول حاجة في الألماني: تسلّم.</p>
   <div class="card tap big" data-say="Guten Tag">
     <div class="w"><b class="de">Guten Tag</b><span>دوس تسمعها</span></div>
@@ -217,7 +203,7 @@
 </section>
 
 <!-- ============ 2: التحيات ============ -->
-<section class="scr" data-i="4">
+<section class="scr" data-i="2">
   <p class="lead" style="margin-top:0">أربع تحيات. دوس على كل واحدة تسمعها.</p>
   <div class="card tap" data-say="Guten Morgen"><div class="w"><b class="de">Guten Morgen</b><span>صباح الخير</span></div><div class="spk">🔊</div></div>
   <div class="card tap" data-say="Guten Tag"><div class="w"><b class="de">Guten Tag</b><span>نهارك سعيد</span></div><div class="spk">🔊</div></div>
@@ -227,7 +213,7 @@
 </section>
 
 <!-- ============ 3: اسمك ============ -->
-<section class="scr" data-i="5">
+<section class="scr" data-i="3">
   <p class="lead" style="margin-top:0">عشان تقول اسمك، الألماني بيستخدم فعل واحد بس.</p>
   <div class="card tap" data-say="Ich heiße Sara.">
     <div class="w"><b class="de">Ich heiße Sara.</b><span>أنا اسمي سارة</span></div>
@@ -237,7 +223,7 @@
 </section>
 
 <!-- ============ 4: تسأل حد ============ -->
-<section class="scr" data-i="6">
+<section class="scr" data-i="4">
   <p class="lead" style="margin-top:0">وعشان تسأل حد عن اسمه، بتبدّل الكلمتين.</p>
   <div class="card tap" data-say="Wie heißt du?">
     <div class="w"><b class="de">Wie heißt du?</b><span>إنت اسمك إيه؟</span></div>
@@ -248,38 +234,38 @@
   <div class="blocks" id="pool2"></div>
   <div class="fb" id="fb2"></div>
   <button class="btn" id="chk2">تحقّق</button>
-  <button class="btn" id="nx2" hidden onclick="go(7)">التالي</button>
+  <button class="btn" id="nx2" hidden onclick="go(5)">التالي</button>
 </section>
 
-<section class="scr" data-i="7">
+<section class="scr" data-i="5">
   <p class="lead" style="margin-top:0">في الشغل بنكلّم المدير بشكل رسمي.</p>
   <div class="task" data-task="q4"></div>
 </section>
 
 <!-- ============ 5: البلدان ============ -->
-<section class="scr" data-i="8">
+<section class="scr" data-i="6">
   <p class="lead" style="margin-top:0">دوس على العلم تسمع: «أنا من …».</p>
   <div class="grid" id="flags"></div>
   <div class="task" data-task="q5"></div>
 </section>
 
 <!-- ============ 6: تبني جملة ============ -->
-<section class="scr" data-i="9">
+<section class="scr" data-i="7">
   <p class="lead" style="margin-top:0">دورك تقولها لوحدك. رتّب الكلمات.</p>
   <div class="answer" id="ans"></div>
   <div class="blocks" id="pool"></div>
   <div class="fb" id="fb5"></div>
   <button class="btn" id="chk5">تحقّق</button>
-  <button class="btn" id="nx5" hidden onclick="go(10)">التالي</button>
+  <button class="btn" id="nx5" hidden onclick="go(8)">التالي</button>
 </section>
 
-<section class="scr" data-i="10">
+<section class="scr" data-i="8">
   <p class="lead" style="margin-top:0">و«Woher kommst du?» يعني إيه؟</p>
   <div class="task" data-task="q6"></div>
 </section>
 
 <!-- ============ 7: محادثة ============ -->
-<section class="scr" data-i="11">
+<section class="scr" data-i="9">
   <p class="lead" style="margin-top:0">أول محادثة حقيقية. دوس على أي كلمة تسمعها وتشوف معناها.</p>
   <div class="card">
     <p class="txt" id="dlg"></p>
@@ -288,7 +274,7 @@
 </section>
 
 <!-- ============ 8: النطق ============ -->
-<section class="scr" data-i="12">
+<section class="scr" data-i="10">
   <p class="lead" style="margin-top:0">اسمع، سجّل صوتك، وقارن.</p>
   <div class="card">
     <p class="txt" style="font-size:20px;margin-bottom:6px">Ich komme aus Ägypten.</p>
@@ -308,7 +294,7 @@
 </section>
 
 <!-- ============ 9: الحروف ============ -->
-<section class="scr" data-i="13">
+<section class="scr" data-i="11">
   <p class="lead" style="margin-top:0">في ألمانيا هيتسأل: <span class="de">Wie schreibt man das?</span> دوس على حروف اسمك.</p>
   <div class="spelled" id="spelled"></div>
   <div class="letters" id="letters"></div>
@@ -324,13 +310,13 @@
 </section>
 
 <!-- ============ 10: مراجعة ============ -->
-<section class="scr" data-i="14">
+<section class="scr" data-i="12">
   <p class="lead" style="margin-top:0">أربع حاجات من الدرس. لو غلطت هقولك الصح وترجع تجرب.</p>
   <div class="task" data-task="q10"></div>
 </section>
 
 <!-- ============ 11: الخلاصة ============ -->
-<section class="scr" data-i="15">
+<section class="scr" data-i="13">
   <span class="pill">خلصت</span>
   <h2 style="margin-top:8px">دلوقتي تقدر تسلّم وتعرّف بنفسك</h2>
   <div class="stat">

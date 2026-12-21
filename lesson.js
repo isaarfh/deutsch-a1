@@ -1,7 +1,7 @@
 /* ===== lesson 1 engine ===== */
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
-var TOTAL = 16, cur = 0;
+var TOTAL = 14, cur = 0;
 var st = { words: 0, sent: 0, rec: 0 };
 try { var s0 = JSON.parse(localStorage.getItem('m1') || '{}'); st = { words: s0.words || 0, sent: s0.sent || 0, rec: s0.rec || 0 }; } catch (e) { }
 function save() { try { localStorage.setItem('m1', JSON.stringify(st)); } catch (e) { } }
@@ -43,25 +43,25 @@ document.querySelectorAll('[data-say]').forEach(function (c) {
 
 /* ---------- task engine ---------- */
 var TASKS = {
-  q1: { next: 4, label: 'التالي', items: [
+  q1: { next: 1, label: 'التالي', items: [
     { q: '«Guten Tag» معناها إيه؟', opts: ['نهارك سعيد', 'تصبح على خير', 'إلى اللقاء'], a: 0, hint: 'Guten Tag بنقولها بالنهار، مش بالليل.' }] },
-  q2: { next: 5, label: 'التالي', items: [
+  q2: { next: 2, label: 'التالي', items: [
     { q: 'الساعة ٨ الصبح، تقول إيه؟', opts: ['Guten Morgen', 'Guten Abend', 'Tschüss'], a: 0, hint: 'الصبح = Morgen، وAbend = مساء.' }] },
-  q3: { next: 6, label: 'التالي', items: [
+  q3: { next: 3, label: 'التالي', items: [
     { q: 'كمّل: Ich ___ Sara.', opts: ['heiße', 'heißt', 'heißen'], a: 0, hint: 'مع ich بنقول heiße، ومع du بنقول heißt.' }] },
-  q4: { next: 8, label: 'التالي', items: [
+  q4: { next: 5, label: 'التالي', items: [
     { q: 'بتكلم مديرك في الشغل، تسأله عن اسمه إزاي؟', opts: ['Wie heißen Sie?', 'Wie heißt du?', 'Wie heiße ich?'], a: 0, hint: 'مع الرسمي بنستخدم Sie: Wie heißen Sie?' }] },
-  q5: { next: 9, label: 'التالي', items: [
+  q5: { next: 6, label: 'التالي', items: [
     { q: 'إنت من مصر. قولها صح:', opts: ['Ich komme aus Ägypten.', 'Ich komme aus der Ägypten.', 'Ich komme von Ägypten.'], a: 0, hint: 'البلد من غير أداة: aus Ägypten. أداة der بتيجي مع المؤنث بس زي aus der Türkei.' }] },
-  q6: { next: 11, label: 'التالي', items: [
+  q6: { next: 8, label: 'التالي', items: [
     { q: '«Woher kommst du?» يعني إيه؟', opts: ['إنت منين؟', 'إنت اسمك إيه؟', 'إنت ساكن فين؟'], a: 0, hint: 'Woher = منين، وWo = فين.' }] },
-  q7: { next: 12, label: 'التالي', items: [
+  q7: { next: 9, label: 'التالي', items: [
     { q: 'سارة منين؟', opts: ['ألمانيا', 'مصر', 'سويسرا'], a: 0, hint: 'قالت: Ich komme aus Deutschland.' }] },
-  q8: { next: 13, label: 'التالي', items: [
+  q8: { next: 10, label: 'التالي', items: [
     { q: 'حرف r في «komme» بيتنطق؟', opts: ['مش بيتنطق خالص', 'r عادية', 'غين'], a: 0, hint: 'komme = كومِه، الr مش مسموعة.' }] },
-  q9: { next: 14, label: 'التالي', items: [
+  q9: { next: 11, label: 'التالي', items: [
     { q: 'حرف Ä بيتنطق إزاي؟', opts: ['إيه', 'آ', 'أُو'], a: 0, hint: 'Ä = إيه، Ö = أُو، Ü = إيو.' }] },
-  q10: { next: 15, label: 'شوف نتيجتك', items: [
+  q10: { next: 12, label: 'شوف نتيجتك', items: [
     { q: '«مساء الخير» بالألماني؟', opts: ['Guten Abend', 'Guten Morgen', 'Guten Tag'], a: 0, hint: 'Abend = مساء.' },
     { q: 'كمّل: Ich ___ aus Ägypten.', opts: ['komme', 'kommst', 'kommen'], a: 0, hint: 'مع ich: komme.' },
     { q: 'عايز تسأل صاحبك عن اسمه:', opts: ['Wie heißt du?', 'Wie heißen Sie?', 'Wie heiße ich?'], a: 0, hint: 'مع صاحبك: du → heißt.' },
@@ -284,6 +284,7 @@ var VOCAB = [
 function wordCard(w) {
   var c = document.createElement('div');
   c.className = 'wcard';
+  c.setAttribute('data-say', w[0].replace(/…/g, ''));
   c.innerHTML = '<div class="tx"><div class="de">' + w[0] + '</div><div class="ar">' + w[1] + '</div></div><div class="spk">🔊</div>';
   c.addEventListener('click', function () {
     say(w[0].replace(/…/g, ''));
@@ -293,25 +294,60 @@ function wordCard(w) {
   });
   return c;
 }
-document.querySelectorAll('[data-study]').forEach(function (box) {
-  var g = +box.getAttribute('data-study');
-  VOCAB.filter(function (w) { return w[2] === g; }).forEach(function (w) { box.appendChild(wordCard(w)); });
-});
-window.renderVocab = function () {
-  var host = document.getElementById('vocabList');
-  if (!host || host.children.length) return;
+function fillList(host) {
+  if (!host) return;
   var names = ['التحيات', 'تعرّف بنفسك', 'إنت منين؟'];
+  host.innerHTML = '';
   [0, 1, 2].forEach(function (g) {
     var h = document.createElement('h3');
     h.textContent = names[g];
-    h.style.margin = '14px 0 6px';
+    h.style.margin = '16px 0 6px';
     host.appendChild(h);
     var box = document.createElement('div');
     box.className = 'wlist';
     VOCAB.filter(function (w) { return w[2] === g; }).forEach(function (w) { box.appendChild(wordCard(w)); });
     host.appendChild(box);
   });
-};
+}
+window.renderVocab = function () { fillList(document.getElementById('vocabList')); };
+
+/* ---------- listen through ---------- */
+var PA = { on: false, stop: false, timer: null };
+function paintPlay(btn, on) { if (btn) btn.textContent = on ? '⏹️ وقّف' : '▶️ اسمع الدرس'; }
+function stopPlay(btn) {
+  PA.on = false; PA.stop = true; clearTimeout(PA.timer);
+  try { speechSynthesis.cancel(); } catch (e) { }
+  document.querySelectorAll('.wcard.on').forEach(function (c) { c.classList.remove('on'); });
+  paintPlay(btn, false);
+}
+function playList(btn, sel) {
+  if (PA.on) { stopPlay(btn); return; }
+  var cards = [].slice.call(document.querySelectorAll(sel + ' .wcard'));
+  if (!cards.length) return;
+  PA.on = true; PA.stop = false; paintPlay(btn, true);
+  var i = 0;
+  function next() {
+    if (PA.stop || i >= cards.length) { stopPlay(btn); return; }
+    var c = cards[i];
+    c.classList.add('on');
+    try { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { }
+    var done = false;
+    function adv() {
+      if (done) return; done = true; clearTimeout(PA.timer);
+      c.classList.remove('on'); i++;
+      PA.timer = setTimeout(next, 420);
+    }
+    say(c.getAttribute('data-say') || '', adv);
+    PA.timer = setTimeout(adv, 4500);
+  }
+  next();
+}
+var ps = document.getElementById('playStudy');
+if (ps) ps.addEventListener('click', function () { playList(ps, '#studyList'); });
+var pv = document.getElementById('playVocab');
+if (pv) pv.addEventListener('click', function () { playList(pv, '#vocabList'); });
+fillList(document.getElementById('studyList'));
+fillList(document.getElementById('vocabList'));
 
 /* ---------- boot ---------- */
 var WORDS = ['Guten Tag','Guten Morgen','Guten Abend','Tschüss','Hallo','heiße','heißt','du','Sie','komme','aus','Woher',
