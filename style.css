@@ -391,9 +391,15 @@ html,body{max-width:100%;overflow-x:hidden}
 .scene .hot circle,.scene .hot rect{transition:opacity .15s}
 
 /* ---------- word cards with their own drawing ---------- */
-.wpic{flex:0 0 58px;width:58px;height:58px;border-radius:14px;background:var(--card2);
+.wpic{flex:0 0 84px;width:84px;height:84px;border-radius:16px;background:var(--card2);
   border:2px solid var(--edge);display:grid;place-items:center;overflow:hidden}
-.wico{width:100%;height:100%;display:block}
+.wico{width:100%;height:100%;display:block;object-fit:cover}
+/* ---------- painted scene with tappable spots ---------- */
+.scenewrap{position:relative;display:block;line-height:0}
+.scenewrap img{display:block;width:100%;height:auto}
+.scenewrap .hot{position:absolute;padding:0;margin:0;border:0;background:transparent;border-radius:14px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.scenewrap .hot:active,.scenewrap .hot.tap{background:rgba(255,255,255,.28);box-shadow:0 0 0 3px rgba(255,255,255,.35) inset}
 .wcard .slowwrap{display:flex;gap:6px;margin-inline-start:auto}
 .flags{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
 .flag em{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;font-style:normal}

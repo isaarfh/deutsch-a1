@@ -1,8 +1,22 @@
-var CACHE = 'deutsch-a1-v18';
+var CACHE = 'deutsch-a1-v19';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'lesson.js', 'manifest.webmanifest',
   'cairo-arabic-400.woff2', 'cairo-latin-400.woff2',
   'jakarta-latin-400.woff2',
-  'icon-192.png', 'icon-512.png'];
+  'icon-192.png', 'icon-512.png', 'bild-scene.jpg',
+  'bild-w01.jpg',
+  'bild-w02.jpg',
+  'bild-w03.jpg',
+  'bild-w04.jpg',
+  'bild-w05.jpg',
+  'bild-w06.jpg',
+  'bild-w07.jpg',
+  'bild-w08.jpg',
+  'bild-w09.jpg',
+  'bild-w10.jpg',
+  'bild-w11.jpg',
+  'bild-w12.jpg',
+  'bild-w13.jpg',
+  'bild-w14.jpg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
