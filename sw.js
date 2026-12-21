@@ -1,4 +1,4 @@
-var CACHE = 'deutsch-a1-v17';
+var CACHE = 'deutsch-a1-v18';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'lesson.js', 'manifest.webmanifest',
   'cairo-arabic-400.woff2', 'cairo-latin-400.woff2',
   'jakarta-latin-400.woff2',
@@ -13,6 +13,19 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  // pages: always try the network first so a link opens the current build, fall back to cache offline
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.status === 200 && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put('index.html', copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match('index.html'); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       if (hit) return hit;
