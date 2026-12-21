@@ -84,7 +84,9 @@ footer{padding:10px 16px calc(16px + env(safe-area-inset-bottom));position:stick
 .opt.ok{border-color:var(--ok);background:#eafaf0}
 .opt.bad{border-color:var(--bad);background:#fdeeee}
 details.why{background:#f0f7f4;border:1px solid #d8e8e2;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#2a4a42}
-details.why summary{cursor:pointer;font-weight:700;color:var(--teal-d);list-style:none}
+details.why summary{cursor:pointer;font-weight:700;color:var(--teal-d);list-style:none;display:flex;align-items:center;gap:6px}
+details.why summary::after{content:'\25BE';margin-inline-start:auto;font-size:13px;color:var(--teal-d);transition:transform .2s}
+details.why[open] summary::after{content:'\25B4'}
 details.why summary::-webkit-details-marker{display:none}
 details.why summary::before{content:"؟ ";font-weight:700}
 details.why p{margin:8px 0 0}
@@ -109,7 +111,7 @@ details.why p{margin:8px 0 0}
 <div id="app">
 <header id="bar">
   <div class="pbar"><i id="prog"></i></div>
-  <div class="barrow"><span id="step" dir="ltr">١ / ١٠</span><b>Menschen A1 · Lektion 1</b></div>
+  <div class="barrow"><span id="step">١ / ١٠</span><b>Menschen A1 · Lektion 1</b></div>
 </header>
 <main>
 <!-- ============ 0: COVER ============ -->
@@ -150,7 +152,7 @@ details.why p{margin:8px 0 0}
   <div class="card tap" data-say="Guten Abend"><div class="w"><b class="de">Guten Abend</b><span>مساء الخير (بعد ٦)</span></div><div class="spk">🔊</div></div>
   <div class="card tap" data-say="Tschüss"><div class="w"><b class="de">Tschüss</b><span>سلام — بين الأصحاب</span></div><div class="spk">🔊</div></div>
   <div class="card tap" data-say="Auf Wiedersehen"><div class="w"><b class="de">Auf Wiedersehen</b><span>إلى اللقاء — رسمي</span></div><div class="spk">🔊</div></div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>الكلمات دي مجردة، ملهاش صورة. فبدل ما نحط أيقونة مضللة، حطينا المعنى العربي جنبها وخلينا الصوت هو الأساس. الصورة بترجع في الشاشة الجاية عند الحاجات الملموسة.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>الكلمات دي مجردة، ملهاش صورة. فبدل ما نحط أيقونة مضللة، حطينا المعنى العربي جنبها وخلينا الصوت هو الأساس. الصورة بترجع في الشاشة الجاية عند الحاجات الملموسة.</p></details>
   <button class="btn" onclick="go(3)">التالي: البلدان</button>
 </section>
 
@@ -164,7 +166,7 @@ details.why p{margin:8px 0 0}
     <b>قاعدة صغيرة</b>
     <p style="margin:6px 0 0">أغلب البلدان من غير أداة: <span class="de">aus Ägypten, aus Deutschland</span>. لكن المؤنث بياخد <span class="de">der</span>: <span class="de">aus der Türkei, aus der Schweiz</span>.</p>
   </div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>هنا الصورة حقيقية ومفهومة فوراً (العلم = البلد)، فالصورة شايلة المعنى والكلمة مكتوبة تحتها. ده نفس اللي بتعمله Memrise: صورة حقيقية للشيء الملموس، وكلمة لوحدها من غير صورة للحاجات المجردة.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>هنا الصورة حقيقية ومفهومة فوراً (العلم = البلد)، فالصورة شايلة المعنى والكلمة مكتوبة تحتها. ده نفس اللي بتعمله Memrise: صورة حقيقية للشيء الملموس، وكلمة لوحدها من غير صورة للحاجات المجردة.</p></details>
   <button class="btn" onclick="go(4)">التالي: نبني جملة</button>
 </section>
 
@@ -177,7 +179,7 @@ details.why p{margin:8px 0 0}
   <div class="blocks" id="pool"></div>
   <div class="fb" id="fb4"></div>
   <button class="btn" onclick="checkBlocks()">تحقّق</button>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>الفعل الألماني بيروح المركز التاني، وده أصعب حاجة على العربي. البلوكات بتخليك تحس بمكان الفعل بإيدك بدل ما تحفظ قاعدة. ده أحسن حاجة في Duolingo، ونقلناها هنا بالحرف.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>الفعل الألماني بيروح المركز التاني، وده أصعب حاجة على العربي. البلوكات بتخليك تحس بمكان الفعل بإيدك بدل ما تحفظ قاعدة. ده أحسن حاجة في Duolingo، ونقلناها هنا بالحرف.</p></details>
 </section>
 <!-- ============ 5: TEXT TAP ============ -->
 <section class="scr" data-i="5">
@@ -191,7 +193,7 @@ details.why p{margin:8px 0 0}
     <b>ملاحظة جرامر</b>
     <p style="margin:6px 0 0">في السؤال <span class="de">Wie heißen Sie?</span> الفعل جاي قبل الفاعل، لأن ده سؤال. وفي الجملة العادية الفعل في المكان التاني: <span class="de">Ich heiße Isaac.</span></p>
   </div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>النص الحقيقي أهم من الكلمة المفردة، بس بشرط إنك تدوس على أي كلمة تفهمها في مكانها. دي طريقة LingQ، وخدنا منها الفكرة بس بمستوى A1 مش نصوص طويلة.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>النص الحقيقي أهم من الكلمة المفردة، بس بشرط إنك تدوس على أي كلمة تفهمها في مكانها. دي طريقة LingQ، وخدنا منها الفكرة بس بمستوى A1 مش نصوص طويلة.</p></details>
   <button class="btn" onclick="go(6)">التالي: كمّل الفراغ</button>
 </section>
 
@@ -202,7 +204,7 @@ details.why p{margin:8px 0 0}
   <p class="lead">اختار الكلمة الصح. لو غلطت مش مشكلة، هنعيدها في المراجعة.</p>
   <div id="cloze"></div>
   <div class="fb" id="fb6"></div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>الفراغ بيخليك تفتكر الكلمة في وسط جملة، وده أصعب وأفيد من قائمة كلمات. الفكرة من Clozemaster، والتصحيح الفوري من Duolingo.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>الفراغ بيخليك تفتكر الكلمة في وسط جملة، وده أصعب وأفيد من قائمة كلمات. الفكرة من Clozemaster، والتصحيح الفوري من Duolingo.</p></details>
   <button class="btn" onclick="go(7)">التالي: النطق</button>
 </section>
 
@@ -224,7 +226,7 @@ details.why p{margin:8px 0 0}
     <b>اللي بيتصحح إيه بالظبط</b>
     <p style="margin:6px 0 0;font-size:15.5px">آخر الكلمة <span class="de">Ägypten</span> بيتنطق <b>آجِپتن</b> مش «إيجيبتن». وحرف <span class="de">r</span> في <span class="de">komme</span> مش موجود أصلاً — <b>كومِه</b>. سمع الاتنين ورا بعض وقرّب لنفس الإيقاع.</p>
   </div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>التقييم الآلي بيقول «قريب» أو «بعيد» ومش بيقول إيه الغلط. اللي بيفرق فعلاً: تسمع الناطق الأصلي، تسجل، وتسمع نفسك بعده على طول. دي طريقة Speechling وPimsleur، وهي اللي بتحل مشكلة النطق الحقيقية.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>التقييم الآلي بيقول «قريب» أو «بعيد» ومش بيقول إيه الغلط. اللي بيفرق فعلاً: تسمع الناطق الأصلي، تسجل، وتسمع نفسك بعده على طول. دي طريقة Speechling وPimsleur، وهي اللي بتحل مشكلة النطق الحقيقية.</p></details>
   <button class="btn" onclick="go(8)">التالي: اسمك بالحروف</button>
 </section>
 <!-- ============ 8: ALPHABET ============ -->
@@ -242,7 +244,7 @@ details.why p{margin:8px 0 0}
     <b>حروف زيادة في الألماني</b>
     <p style="margin:6px 0 0"><span class="de">ä</span> = إيه مفتوحة، <span class="de">ö</span> = أُو، <span class="de">ü</span> = إيو، <span class="de">ß</span> = سّ.</p>
   </div>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>التهجئة مهارة بتتنسى لأنها مش بتتمرن. زر واحد لكل حرف + سماع الحرف نفسه = تدريب حقيقي في ثانية، من غير ما نحتاج ميكروفون.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>التهجئة مهارة بتتنسى لأنها مش بتتمرن. زر واحد لكل حرف + سماع الحرف نفسه = تدريب حقيقي في ثانية، من غير ما نحتاج ميكروفون.</p></details>
   <button class="btn" onclick="go(9)">التالي: المراجعة</button>
 </section>
 
@@ -253,7 +255,7 @@ details.why p{margin:8px 0 0}
   <p class="lead">المراجعة بمواعيد مش عشوائية: كل كلمة ترجع في الميعاد اللي بتنسى فيه بالظبط.</p>
   <div class="card" id="revList"></div>
   <p class="note">دي طريقة Anki: تكرار متباعد. الدرس ده بيسجل تقدّمك على جهازك، فلو قفلت ورجعت تكمل من نفس المكان.</p>
-  <details class="why"><summary>ليه الشكل ده؟</summary><p>كل التطبيقات التانية بترجّع الكلمات بشكل عشوائي، وده اللي بيخلي الواحد ينسى. اللي عايز نعمله: الكلمة ترجع بعد يوم، بعده ٣ أيام، بعده أسبوع.</p></details>
+  <details class="why" open><summary>ليه الشكل ده؟</summary><p>كل التطبيقات التانية بترجّع الكلمات بشكل عشوائي، وده اللي بيخلي الواحد ينسى. اللي عايز نعمله: الكلمة ترجع بعد يوم، بعده ٣ أيام، بعده أسبوع.</p></details>
   <button class="btn" onclick="go(10)">الخلاصة</button>
 </section>
 
@@ -293,7 +295,7 @@ function go(n){
   var el=document.querySelector('.scr[data-i="'+n+'"]');
   if(el){el.classList.add('on');cur=n;window.scrollTo(0,0);}
   document.getElementById('prog').style.width=((n+1)/TOTAL*100)+'%';
-  document.getElementById('step').textContent=ar(n+1)+' / '+ar(TOTAL);
+  document.getElementById('step').textContent=ar(n+1)+' من '+ar(TOTAL);
   if(n===9)buildReview(); if(n===10)buildStats();
 }
 /* ---------- speech ---------- */
