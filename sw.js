@@ -1,7 +1,7 @@
-var CACHE = 'deutsch-a1-v9';
+var CACHE = 'deutsch-a1-v11';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'lesson.js', 'manifest.webmanifest',
-  'fonts/readex-arabic-400.woff2', 'fonts/readex-arabic-700.woff2',
-  'fonts/readex-latin-sub-400.woff2', 'fonts/readex-latin-sub-700.woff2',
+  'fonts/cairo-arabic-400.woff2', 'fonts/cairo-latin-400.woff2',
+  'fonts/jakarta-latin-400.woff2',
   'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

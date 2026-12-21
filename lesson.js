@@ -10,11 +10,11 @@ function save() { try { localStorage.setItem('m1', JSON.stringify(st)); } catch 
 var deVoice = null;
 function pick() { var v = window.speechSynthesis ? speechSynthesis.getVoices() : []; deVoice = v.filter(function (x) { return /^de/i.test(x.lang); })[0] || null; }
 if (window.speechSynthesis) { pick(); speechSynthesis.onvoiceschanged = pick; }
-function say(t, cb) {
+function say(t, cb, rate) {
   if (!window.speechSynthesis) { if (cb) cb(); return; }
   try { speechSynthesis.cancel(); } catch (e) { }
   var u = new SpeechSynthesisUtterance(t);
-  u.lang = 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = .88;
+  u.lang = 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = rate || .88;
   if (cb) u.onend = cb;
   speechSynthesis.speak(u);
 }
@@ -281,16 +281,29 @@ var VOCAB = [
   ['Ägypten','مصر',2],
   ['Deutschland','ألمانيا',2]
 ];
+/* der / die / das get their article colour wherever a noun shows */
+function artify(s) {
+  return String(s).replace(/^(der|die|das)\s+/i, function (m, a) {
+    return '<span class="art ' + a.toLowerCase() + '">' + a + '</span> ';
+  });
+}
 function wordCard(w) {
   var c = document.createElement('div');
   c.className = 'wcard';
-  c.setAttribute('data-say', w[0].replace(/…/g, ''));
-  c.innerHTML = '<div class="tx"><div class="de">' + w[0] + '</div><div class="ar">' + w[1] + '</div></div><div class="spk">🔊</div>';
+  var spoken = w[0].replace(/…/g, '');
+  c.setAttribute('data-say', spoken);
+  c.innerHTML = '<div class="tx"><div class="de">' + artify(w[0]) + '</div><div class="ar">' + w[1] + '</div></div>' +
+    '<div class="slowwrap"><div class="spk">🔊</div><div class="spk slow" role="button" aria-label="ببطء">بطيء</div></div>';
   c.addEventListener('click', function () {
-    say(w[0].replace(/…/g, ''));
+    say(spoken);
     st.words++; save();
     var k = c.querySelector('.spk'); k.textContent = '🔉';
     setTimeout(function () { k.textContent = '🔊'; }, 700);
+  });
+  c.querySelector('.slow').addEventListener('click', function (e) {
+    e.stopPropagation();
+    say(spoken, null, .5);
+    st.words++; save();
   });
   return c;
 }

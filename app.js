@@ -48,34 +48,45 @@
   /* ---------- lesson grid ---------- */
   var grid = $('lgrid');
   if (grid) {
-    LESSONS.forEach(function (L, i) {
-      var n = i + 1, open = n === 1;
-      var b = document.createElement('button');
-      b.className = 'lcard' + (open ? ' open' : ' soon');
-      var pct = open && started() ? Math.round((savedScreen() + 1) / N * 100) : 0;
-      var cardTitle = L[0].replace(/…/g, '').replace(/\s+([!?.])/g, '$1').trim();
-      var ART = ['linear-gradient(155deg,#4B2A6B,#1A0F2E)','linear-gradient(155deg,#1F4A5C,#0B1B26)',
-        'linear-gradient(155deg,#6B3A1F,#2A1206)','linear-gradient(155deg,#2E4B2A,#0E1A0C)',
-        'linear-gradient(155deg,#5C1F3A,#26060F)','linear-gradient(155deg,#2A3A6B,#0B1026)'];
-      b.innerHTML =
-        '<div class="art" style="background:' + ART[i % ART.length] + '">' +
-          '<span class="lvl">' + L[2] + '</span>' +
-          '<span class="big">' + n + '</span>' +
-        '</div>' +
-        '<div class="body">' +
-          '<div class="t">' + cardTitle + '</div>' +
-          '<div class="a">' + L[1] + '</div>' +
-          (open
-            ? '<div class="bar"><i style="width:' + pct + '%"></i></div>'
-            : '<div class="meta"><span>قريبًا</span></div>') +
-        '</div>';
-      b.addEventListener('click', function () {
-        if (open) { openLesson(); }
-        else { toast('الدرس ده لسه مش جاهز — الدرس الأول جاهز كامل.'); }
-      });
-      grid.appendChild(b);
+    var ART = ['linear-gradient(155deg,#4B2A6B,#1A0F2E)','linear-gradient(155deg,#1F4A5C,#0B1B26)',
+      'linear-gradient(155deg,#6B3A1F,#2A1206)','linear-gradient(155deg,#2E4B2A,#0E1A0C)',
+      'linear-gradient(155deg,#5C1F3A,#26060F)','linear-gradient(155deg,#2A3A6B,#0B1026)'];
+    var ROWS = [
+      ['A1.1', 'الدروس ١–٨', 1, 8],
+      ['A1.2', 'الدروس ٩–١٦', 8, 16],
+      ['A1.3', 'الدروس ١٧–٢٤', 16, 24]
+    ];
+    ROWS.forEach(function (R) {
+      var head = document.createElement('div');
+      head.className = 'rowhead';
+      head.innerHTML = '<b>' + R[0] + '</b><span>' + R[1] + '</span>';
+      grid.appendChild(head);
+      var row = document.createElement('div');
+      row.className = 'lgrid';
+      grid.appendChild(row);
+      for (var i = R[2]; i < R[3]; i++) {
+        var L = LESSONS[i]; if (!L) continue;
+        var n = i + 1, open = n === 1;
+        if (open) continue;                      /* lesson 1 lives in the hero */
+        var b = document.createElement('button');
+        b.className = 'poster soon';
+        var cardTitle = L[0].replace(/…/g, '').replace(/\s+([!?.])/g, '$1').trim();
+        b.innerHTML =
+          '<div class="part" style="background:' + ART[i % ART.length] + '">' +
+            '<span class="lvl">' + L[2] + '</span>' +
+            '<span class="big">' + n + '</span>' +
+            '<span class="state">قريبًا</span>' +
+          '</div>' +
+          '<div class="pt" dir="ltr">' + cardTitle + '</div>' +
+          '<div class="pa">' + L[1] + '</div>';
+        b.addEventListener('click', function () {
+          toast('الدرس ده لسه مش جاهز — الدرس الأول جاهز كامل.');
+        });
+        row.appendChild(b);
+      }
     });
   }
+
 
   /* ---------- home numbers ---------- */
   function paintHome() {
@@ -87,14 +98,6 @@
       : 'لسه ما بدأتش';
     var sb = $('startBtn');
     if (sb) sb.textContent = started() ? 'كمّل من شاشة ' + ar(s + 1) : 'ابدأ الدرس الأول';
-    var m1 = started() && s >= 2;
-    var m2 = (st.words || 0) >= 5;
-    var m3 = (st.rec || 0) >= 1;
-    [['m1', m1], ['m2', m2], ['m3', m3]].forEach(function (p) {
-      var e = $(p[0]); if (e) e.className = 'mrow' + (p[1] ? ' done' : '');
-    });
-    var done = [m1, m2, m3].filter(Boolean).length;
-    if ($('mTag')) $('mTag').textContent = done === 3 ? 'خلصت ✓' : ar(3 - done) + ' فاضلين';
   }
 
   /* ---------- routing ---------- */
@@ -170,13 +173,13 @@
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>';
     var mc = document.querySelector('meta[name="theme-color"]');
-    if (mc) mc.setAttribute('content', t === 'dark' ? '#0E0A1A' : '#F7F3EA');
+    if (mc) mc.setAttribute('content', t === 'dark' ? '#0E0A1A' : '#F8F9FA');
   }
   if ($('themeBtn')) $('themeBtn').addEventListener('click', function () {
     var now = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(now);
   });
-  setTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+  setTheme(document.documentElement.getAttribute('data-theme') || 'light');
 
   /* ---------- install ---------- */
   var deferred = null;

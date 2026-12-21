@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E0A1A">
+<meta name="theme-color" content="#F8F9FA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Deutsch A1">
@@ -12,8 +12,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <title>الألماني A1 — Menschen · جوته القاهرة</title>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
-<link rel="preload" href="fonts/readex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<link rel="preload" href="fonts/cairo-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jakarta-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -112,37 +113,18 @@
           <span class="hbadge violet">A1.1</span>
           <span class="hbadge">٣٠ دقيقة</span>
         </div>
-        <h1 class="de" dir="ltr">Hallo! Ich bin Nicole …</h1>
-        <p class="sub">التحيات والتعريف بالنفس — أول درس في منهج <span class="de">Menschen A1</span>، بنفس ترتيب كورس جوته القاهرة.</p>
-        <div class="cta">
-          <button class="btn" id="startBtn">ابدأ الدرس الأول</button>
-          <button class="btn ghost" id="rescueBtn">مراجعة سريعة · خمس دقايق</button>
-        </div>
+        <h1 class="de" dir="ltr">Hallo! Ich bin Nicole</h1>
+        <p class="sub">التحيات والتعريف بالنفس</p>
+        <div class="hprog"><i id="pFill"></i></div>
+        <p class="hmeta" id="pText">لسه ما بدأتش</p>
+        <button class="btn" id="startBtn">ابدأ الدرس الأول</button>
       </div>
     </section>
 
-    <section class="pcard">
-      <button class="btn ghost" id="vocabBtn">📚 كل كلمات الدرس</button>
-      <div class="prow"><b>تقدّمك في الدرس الأول</b><span id="pText">لسه ما بدأتش</span></div>
-      <div class="pbar"><i id="pFill"></i></div>
-    </section>
-
-    <section class="mission">
-      <div class="mhead">
-        <b>مهمة النهاردة</b>
-        <span class="tag" id="mTag">١٥ دقيقة</span>
-      </div>
-      <div class="mrow" id="m1"><span class="mk">✓</span><span>٣ شاشات من الدرس الأول</span></div>
-      <div class="mrow" id="m2"><span class="mk">✓</span><span>خمس كلمات جديدة تنطقها بصوت</span></div>
-      <div class="mrow" id="m3"><span class="mk">✓</span><span>تسجيل واحد تقارن بيه نطقك</span></div>
-    </section>
+    <button class="slimrow" id="vocabBtn"><span>📚 كل كلمات الدروس</span><span class="chev">›</span></button>
 
     <section class="sec">
-      <div class="sechead">
-        <h2>الكورس كامل</h2>
-        <span class="count">٢٤ درس</span>
-      </div>
-      <div class="lgrid" id="lgrid"></div>
+      <div class="lrows" id="lgrid"></div>
     </section>
 
     <div class="install" id="installBar">
