@@ -2,122 +2,179 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b3d34">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0A1A">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>الدرس ١ — Hallo! | Menschen A1</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-:root{
-  --bg:#f6f4ee; --card:#ffffff; --ink:#14231f; --muted:#5d6f69;
-  --teal:#0e7c66; --teal-d:#0b5a4a; --gold:#f2b544; --line:#e2ded4;
-  --ok:#1f9d55; --bad:#d64545; --r:18px;
-}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
-  font-size:17px; line-height:1.75; touch-action:manipulation;
-  -webkit-text-size-adjust:100%;
-}
-#app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
-header#bar{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.96);backdrop-filter:blur(8px);
-  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
-.pbar{height:6px;background:#e6e2d8;border-radius:99px;overflow:hidden}
-.pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--teal),#39b39a);border-radius:99px;transition:width .35s ease}
-.barrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
-.barrow b{color:var(--teal-d);font-weight:600}
-main{flex:1;padding:18px 16px 8px}
-section.scr{display:none;animation:in .28s ease}
-section.scr.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h1{font-size:23px;line-height:1.5;margin:2px 0 6px;letter-spacing:-.2px}
-h2{font-size:20px;margin:0 0 10px}
-p{margin:0 0 12px}
-.lead{color:var(--muted);font-size:15.5px}
-.de{direction:ltr;text-align:left;font-family:"Segoe UI",Arial,sans-serif;unicode-bidi:isolate}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px;
-  box-shadow:0 1px 2px rgba(20,35,31,.04)}
-.card.tap{display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .12s,border-color .12s}
-.card.tap:active{transform:scale(.985);border-color:var(--teal)}
-.card .w{flex:1}
-.card .w b{display:block;font-size:19px;font-weight:600}
-.card .w span{display:block;font-size:14.5px;color:var(--muted)}
-.spk{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--line);background:#f0f7f4;
-  display:grid;place-items:center;font-size:18px}
-.pill{display:inline-block;background:#eaf3ef;color:var(--teal-d);border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:600}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;
-  font-family:inherit;background:var(--teal);color:#fff;cursor:pointer}
-.btn:active{background:var(--teal-d)}
-.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
-.btn.gold{background:var(--gold);color:#3a2a06}
-.btn[disabled]{opacity:.45}
-footer{padding:10px 16px calc(16px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:var(--bg)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.flag{height:74px;border-radius:12px;border:1px solid rgba(0,0,0,.12);position:relative;overflow:hidden}
-.flag span{position:absolute;inset:auto 0 0 0;background:rgba(255,255,255,.92);font-size:12.5px;text-align:center;
-  padding:2px 4px;direction:ltr;font-weight:600}
-.goal{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
-.goal:last-child{border:0}
-.tick{width:26px;height:26px;flex:0 0 26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;
-  font-size:15px;color:transparent;background:#fff;transition:.2s}
-.goal.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
-.blocks{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:flex-start;margin:6px 0 14px}
-.blk{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:17px;font-weight:600;
-  font-family:"Segoe UI",Arial,sans-serif;cursor:pointer}
-.blk:active{background:#eaf3ef}
-.answer{min-height:58px;border:2px dashed #cfd8d3;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;
-  direction:ltr;align-content:flex-start;background:#fbfaf7}
-.answer .blk{background:#eaf3ef;border-color:#bcd9d0}
-.fb{margin-top:10px;font-size:15px;font-weight:600;min-height:26px}
-.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
-.txt{direction:ltr;text-align:left;font-size:19px;line-height:2.1;font-family:"Segoe UI",Arial,sans-serif}
-.txt w{display:inline-block;cursor:pointer;padding:1px 4px;border-radius:7px}
-.txt w:active,.txt w.hit{background:#ffe9b8}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
-  box-shadow:0 -8px 30px rgba(0,0,0,.16);transform:translateY(110%);transition:transform .25s;z-index:40;max-width:520px;margin:0 auto}
-.sheet.on{transform:none}
-.sheet b{font-size:19px}
-.opt{display:block;width:100%;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:13px;
-  padding:14px;margin-bottom:9px;font-size:17px;font-family:"Segoe UI",Arial,sans-serif;font-weight:600;cursor:pointer}
-.opt.sel{border-color:var(--teal);background:#eaf3ef}
-.opt.ok{border-color:var(--ok);background:#eafaf0}
-.opt.bad{border-color:var(--bad);background:#fdeeee}
-details.why{background:#f0f7f4;border:1px solid #d8e8e2;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#2a4a42}
-details.why summary{cursor:pointer;font-weight:700;color:var(--teal-d);list-style:none;display:flex;align-items:center;gap:6px}
-details.why summary::after{content:'\25BE';margin-inline-start:auto;font-size:13px;color:var(--teal-d);transition:transform .2s}
-details.why[open] summary::after{content:'\25B4'}
-details.why summary::-webkit-details-marker{display:none}
-details.why summary::before{content:"؟ ";font-weight:700}
-details.why p{margin:8px 0 0}
-.rec{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--bad);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.revrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
-.revrow:last-child{border:0}
-.revrow .when{font-size:12.5px;color:var(--teal-d);background:#eaf3ef;border-radius:99px;padding:3px 10px;white-space:nowrap}
-.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:6px 0 14px}
-.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px}
-.stat b{display:block;font-size:22px;color:var(--teal-d)}
-.stat span{font-size:12px;color:var(--muted)}
-.note{font-size:13.5px;color:var(--muted);margin-top:8px}
-.letters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:ltr;margin:10px 0}
-.letters button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 0;font-size:16px;font-weight:700;font-family:"Segoe UI",Arial,sans-serif}
-.spelled{min-height:44px;border-bottom:2px solid var(--teal);direction:ltr;text-align:left;font-size:22px;font-weight:700;letter-spacing:2px;padding:4px 6px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#fff4dc;color:#7a5200;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
-</style>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deutsch A1">
+<meta name="description" content="دروس الألماني A1 بمنهج Menschen وترتيب كورس جوته القاهرة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>الألماني A1 — Menschen · جوته القاهرة</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="preload" href="fonts/readex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
+<div id="home">
+  <header class="hbar">
+    <div class="brand">
+      <div class="brandmark">A1</div>
+      <div>
+        <b>الألماني · A1</b>
+        <span>منهج Menschen · ترتيب جوته القاهرة</span>
+      </div>
+    </div>
+    <div class="hactions">
+      <button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="iconbtn" id="installBtn" aria-label="تثبيت على الشاشة الرئيسية" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="hwrap">
+    <section class="hero">
+      <div class="hero-media">
+        <svg viewBox="0 0 780 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="برلين بالليل">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A1F4C"/><stop offset=".55" stop-color="#191131"/><stop offset="1" stop-color="#100A22"/>
+            </linearGradient>
+            <radialGradient id="moonGlow"><stop offset="0" stop-color="#FFE9C0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9C0" stop-opacity="0"/></radialGradient>
+            <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFC24B" stop-opacity=".55"/><stop offset="1" stop-color="#FFC24B" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gateUp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFB020" stop-opacity="0"/><stop offset="1" stop-color="#FFB020" stop-opacity=".28"/>
+            </linearGradient>
+          </defs>
+          <rect width="780" height="400" fill="url(#sky)"/>
+          <circle cx="648" cy="82" r="78" fill="url(#moonGlow)"/>
+          <circle cx="648" cy="82" r="24" fill="#FFEBC8" opacity=".92"/>
+          <g fill="#F5F0FB" opacity=".55">
+            <circle cx="96" cy="60" r="2"/><circle cx="180" cy="34" r="1.6"/><circle cx="268" cy="74" r="1.4"/>
+            <circle cx="352" cy="40" r="1.8"/><circle cx="470" cy="30" r="1.5"/><circle cx="560" cy="66" r="1.3"/>
+            <circle cx="716" cy="140" r="1.6"/><circle cx="40" cy="120" r="1.3"/>
+          </g>
+          <g fill="#1B1336">
+            <rect x="0" y="238" width="120" height="66"/><rect x="128" y="252" width="70" height="52"/>
+            <rect x="700" y="244" width="80" height="60"/>
+          </g>
+          <g fill="#FFC24B" opacity=".5">
+            <rect x="22" y="256" width="6" height="8"/><rect x="44" y="256" width="6" height="8"/>
+            <rect x="66" y="272" width="6" height="8"/><rect x="146" y="266" width="5" height="7"/>
+            <rect x="716" y="262" width="6" height="8"/><rect x="742" y="262" width="6" height="8"/>
+          </g>
+          <g>
+            <rect x="352" y="300" width="316" height="10" fill="#0B0716"/>
+            <rect x="356" y="192" width="308" height="26" rx="3" fill="#0A0714"/>
+            <rect x="392" y="170" width="236" height="24" rx="3" fill="#0A0714"/>
+            <g fill="#0A0714">
+              <rect x="366" y="218" width="22" height="84"/><rect x="408" y="218" width="22" height="84"/>
+              <rect x="450" y="218" width="22" height="84"/><rect x="492" y="218" width="22" height="84"/>
+              <rect x="534" y="218" width="22" height="84"/><rect x="576" y="218" width="22" height="84"/>
+              <rect x="618" y="218" width="22" height="84"/>
+            </g>
+            <rect x="352" y="300" width="316" height="56" fill="url(#gateUp)"/>
+            <g fill="#0A0714">
+              <rect x="470" y="152" width="86" height="18" rx="4"/>
+              <path d="M474 152c2-12 8-16 14-16s10 6 10 16z"/><path d="M494 152c2-14 8-18 14-18s10 6 10 18z"/>
+              <path d="M514 152c2-12 8-16 14-16s10 6 10 16z"/><path d="M534 152c2-10 7-14 12-14s9 5 9 14z"/>
+            </g>
+          </g>
+          <g>
+            <ellipse cx="150" cy="286" rx="46" ry="40" fill="#1E1638"/>
+            <ellipse cx="196" cy="296" rx="34" ry="30" fill="#241B41"/>
+            <ellipse cx="118" cy="300" rx="30" ry="26" fill="#1A1330"/>
+            <ellipse cx="150" cy="252" rx="30" ry="24" fill="#2B2148" opacity=".7"/>
+          </g>
+          <circle cx="112" cy="212" r="46" fill="url(#lampGlow)"/>
+          <rect x="108" y="212" width="5" height="90" fill="#241B41"/>
+          <path d="M104 212h14l-7-12z" fill="#FFC24B"/>
+          <ellipse cx="112" cy="330" rx="70" ry="14" fill="#FFC24B" opacity=".12"/>
+          <g stroke="#3C3168" stroke-width="4" fill="none" stroke-linecap="round">
+            <circle cx="248" cy="330" r="16"/><circle cx="300" cy="330" r="16"/>
+            <path d="M248 330l20-26h24l8 26M268 304l16 26M292 304l-8-14"/>
+          </g>
+          <rect x="0" y="330" width="780" height="70" fill="#0B0716"/>
+          <rect x="0" y="330" width="780" height="3" fill="#241B41"/>
+          <g opacity=".9">
+            <rect x="52" y="56" width="104" height="58" rx="20" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".2"/>
+            <path d="M78 114l-8 14 20-12z" fill="#FFFFFF" fill-opacity=".09"/>
+            <rect x="70" y="76" width="66" height="6" rx="3" fill="#FFFFFF" fill-opacity=".22"/>
+            <rect x="70" y="90" width="42" height="6" rx="3" fill="#FFFFFF" fill-opacity=".14"/>
+            <rect x="196" y="18" width="76" height="42" rx="16" fill="#FF8A1F" fill-opacity=".16" stroke="#FF8A1F" stroke-opacity=".45"/>
+            <rect x="210" y="32" width="48" height="5" rx="2.5" fill="#FF8A1F" fill-opacity=".55"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-body">
+        <div class="hbadges">
+          <span class="hbadge solid">الدرس ١ من ٢٤</span>
+          <span class="hbadge violet">A1.1</span>
+          <span class="hbadge">٣٠ دقيقة</span>
+        </div>
+        <h1 class="de" dir="ltr">Hallo! Ich bin Nicole …</h1>
+        <p class="sub">التحيات والتعريف بالنفس — أول درس في منهج <span class="de">Menschen A1</span>، بنفس ترتيب كورس جوته القاهرة.</p>
+        <div class="cta">
+          <button class="btn" id="startBtn">ابدأ الدرس الأول</button>
+          <button class="btn ghost" id="rescueBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> درس الإنقاذ · ٥ دقايق</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pcard">
+      <div class="prow"><b>تقدّمك في الدرس الأول</b><span id="pText">لسه ما بدأتش</span></div>
+      <div class="pbar"><i id="pFill"></i></div>
+    </section>
+
+    <section class="mission">
+      <div class="mhead">
+        <b>مهمة النهاردة</b>
+        <span class="tag" id="mTag">١٥ دقيقة</span>
+      </div>
+      <div class="mrow" id="m1"><span class="mk">✓</span><span>٣ شاشات من الدرس الأول</span></div>
+      <div class="mrow" id="m2"><span class="mk">✓</span><span>٥ كلمات جديدة تنطقها بصوت</span></div>
+      <div class="mrow" id="m3"><span class="mk">✓</span><span>تسجيل واحد تقارن بيه نطقك</span></div>
+    </section>
+
+    <section class="sec">
+      <div class="sechead">
+        <h2>الكورس كامل</h2>
+        <span class="count">٢٤ درس</span>
+      </div>
+      <div class="lgrid" id="lgrid"></div>
+    </section>
+
+    <div class="install" id="installBar">
+      <div>
+        <b>ضيفه على شاشة موبايلك</b>
+        <p>يفتح أوفلاين من غير نت، وأسرع بكتير.</p>
+      </div>
+      <button class="btn sm" id="installGo">ضيف</button>
+    </div>
+
+    <p class="hfoot">
+      منهج <span class="de">Menschen A1</span> · ترتيب كورس جوته القاهرة<br>
+      A1.1 = الدروس ١–٨ · A1.2 = ٩–١٦ · A1.3 = ١٧–٢٤<br>
+      بيشتغل أوفلاين بعد أول فتح
+    </p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div id="app" hidden>
 <header id="bar">
   <div class="pbar"><i id="prog"></i></div>
-  <div class="barrow"><span id="step">١ / ١٠</span><b>Menschen A1 · Lektion 1</b></div>
+  <div class="barrow">
+    <div class="mid"><button class="backbtn" onclick="goHome()" aria-label="رجوع للرئيسية">›</button><span id="step">١ من ١١</span></div>
+    <b class="de" dir="ltr">Lektion 1 · Hallo!</b>
+  </div>
+  <div class="chips" id="chips"></div>
 </header>
 <main>
 <!-- ============ 0: COVER ============ -->
 <section class="scr on" data-i="0">
   <span class="badge">الدرس ١ من ٢٤ · Goethe Kairo</span>
-  <h1><span class="de" style="display:inline-block">Hallo!</span><br>أول درس: تعرّف بنفسك</h1>
+  <h1><span class="de" style="display:inline-block">Hallo!</span><br>أول درس: عرّف نفسك</h1>
   <p class="lead">ده الدرس الأول من <span class="de">Menschen A1</span> بنفس ترتيب كورس جوته القاهرة. عشر دقايق، وبتخلصه وأنت عارف تعرّف بنفسك بالألماني.</p>
   <div class="card">
     <div class="goal done"><span class="tick">✓</span><div><b>هتقول اسمك</b><div class="note" style="margin:0"><span dir="ltr" style="display:inline-block">Ich heiße …</span></div></div></div>
@@ -189,7 +246,7 @@ details.why p{margin:8px 0 0}
   <div class="card">
     <p class="txt" id="dlg"></p>
   </div>
-  <div class="card" style="background:#fbfaf7">
+  <div class="card soft">
     <b>ملاحظة جرامر</b>
     <p style="margin:6px 0 0">في السؤال <span class="de">Wie heißen Sie?</span> الفعل جاي قبل الفاعل، لأن ده سؤال. وفي الجملة العادية الفعل في المكان التاني: <span class="de">Ich heiße Isaac.</span></p>
   </div>
@@ -272,16 +329,16 @@ details.why p{margin:8px 0 0}
     <div class="goal done"><span class="tick">✓</span><div><b>أسأل وأرد عن الحال</b><div class="note" style="margin:0"><span dir="ltr" style="display:inline-block">Wie geht es dir? — Danke, gut.</span></div></div></div>
     <div class="goal done"><span class="tick">✓</span><div><b>أتهجّى اسمي</b><div class="note" style="margin:0"><span dir="ltr" style="display:inline-block">Wie schreibt man das?</span></div></div></div>
   </div>
-  <div class="card" style="background:#0b3d34;color:#eaf3ef;border:0">
-    <b style="color:#fff">الدرس الجاي: <span dir="ltr" style="display:inline-block">Lektion 2</span></b>
-    <p style="margin:6px 0 0;color:#cfe6df">الأرقام من ٠ لـ ٢٠، والحروف كاملة، وأول محادثة في مكتب. نفس الشكل، عشر دقايق.</p>
+  <div class="card accent">
+    <b >الدرس الجاي: <span dir="ltr" style="display:inline-block">Lektion 2</span></b>
+    <p style="margin:6px 0 0;color:var(--muted)">الأرقام من ٠ لـ ٢٠، والحروف كاملة، وأول محادثة في مكتب. نفس الشكل، عشر دقايق.</p>
   </div>
   <button class="btn" onclick="restart()">أعيد من الأول</button>
   <p class="note" style="text-align:center;margin-top:14px">اتبنى على تصميم «أحسن منصة لكل حاجة»:<br><span dir="ltr" style="display:inline-block">Duolingo · Babbel · Memrise · LingQ · Clozemaster · Speechling · Anki</span></p>
 </section>
 </main>
 </div>
-<div class="sheet" id="sheet"><b id="shW"></b><p id="shA" style="margin:6px 0 14px;color:#5d6f69"></p><button class="btn" onclick="hideSheet()">تمام</button></div>
+<div class="sheet" id="sheet"><b id="shW"></b><p id="shA" style="margin:6px 0 14px;color:var(--muted)"></p><button class="btn" onclick="hideSheet()">تمام</button></div>
 <script>
 /* ---------- state ---------- */
 var AR='٠١٢٣٤٥٦٧٨٩';
@@ -415,7 +472,7 @@ var CLOZE=[
   CLOZE.forEach(function(q,qi){
     var c=document.createElement('div');c.className='card';
     var t=document.createElement('p');t.className='txt';t.style.margin='0 0 12px';
-    t.innerHTML=q[0].replace('___','<span style="border-bottom:2px solid #0e7c66;padding:0 14px">&nbsp;</span>');
+    t.innerHTML=q[0].replace('___','<span style="border-bottom:2px solid var(--orange);padding:0 14px">&nbsp;</span>');
     c.appendChild(t);
     q[1].forEach(function(opt,oi){
       var b=document.createElement('button');b.className='opt de';b.textContent=opt;
@@ -513,5 +570,6 @@ function restart(){st={words:0,sent:0,rec:0};save();go(0);}
   go(m?Math.min(+m[1],TOTAL-1):0);
 })();
 </script>
+<script src="app.js"></script>
 </body>
 </html>
