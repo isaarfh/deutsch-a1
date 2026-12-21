@@ -1,4 +1,4 @@
-var CACHE = 'deutsch-a1-v8';
+var CACHE = 'deutsch-a1-v9';
 var FILES = ['./', 'index.html', 'style.css', 'app.js', 'lesson.js', 'manifest.webmanifest',
   'fonts/readex-arabic-400.woff2', 'fonts/readex-arabic-700.woff2',
   'fonts/readex-latin-sub-400.woff2', 'fonts/readex-latin-sub-700.woff2',

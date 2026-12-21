@@ -53,6 +53,7 @@
       var b = document.createElement('button');
       b.className = 'lcard' + (open ? ' open' : ' soon');
       var pct = open && started() ? Math.round((savedScreen() + 1) / N * 100) : 0;
+      var cardTitle = L[0].replace(/…/g, '').replace(/\s+([!?.])/g, '$1').trim();
       var ART = ['linear-gradient(155deg,#4B2A6B,#1A0F2E)','linear-gradient(155deg,#1F4A5C,#0B1B26)',
         'linear-gradient(155deg,#6B3A1F,#2A1206)','linear-gradient(155deg,#2E4B2A,#0E1A0C)',
         'linear-gradient(155deg,#5C1F3A,#26060F)','linear-gradient(155deg,#2A3A6B,#0B1026)'];
@@ -62,7 +63,7 @@
           '<span class="big">' + n + '</span>' +
         '</div>' +
         '<div class="body">' +
-          '<div class="t">' + L[0] + '</div>' +
+          '<div class="t">' + cardTitle + '</div>' +
           '<div class="a">' + L[1] + '</div>' +
           (open
             ? '<div class="bar"><i style="width:' + pct + '%"></i></div>'
