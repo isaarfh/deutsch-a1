@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F032C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deutsch A1">
+<meta name="description" content="دروس الألماني A1 بمنهج Menschen وترتيب كورس جوته القاهرة.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>الألماني A1 — Menschen · جوته القاهرة</title>
+<script>try{if(localStorage.getItem('themeV')!=='2'){localStorage.setItem('themeV','2');localStorage.setItem('theme','dark')}document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="preload" href="fonts/readex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0525685b">
+</head>
+<body>
+<div id="home">
+  <header class="hbar">
+    <div class="cncwrap">
+      <button class="cncourse" id="courseBtn" aria-haspopup="true" aria-expanded="false" aria-label="اختار الدورة">
+        <span class="cnmark">A1</span>
+        <span class="cntxt"><b>Deutsch A1</b><i>Menschen · جوته القاهرة</i></span>
+        <svg class="cnchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="cnmenu" id="courseMenu" hidden>
+        <p class="cnmenu-h">الدورات</p>
+        <button class="cnmenu-i on" type="button" aria-current="true">
+          <span class="cnmark sm">A1</span>
+          <span class="cnmenu-t"><b>Deutsch A1</b><i>Menschen · جوته القاهرة</i></span>
+          <span class="cncheck" aria-hidden="true">✓</span>
+        </button>
+        <p class="cnmenu-note">دورات تانية هتتضاف هنا</p>
+      </div>
+    </div>
+    <nav class="cnnav">
+      <a href="#" class="on">الرئيسية</a>
+      <a href="#" id="navVocab">كلماتي</a>
+    </nav>
+    <button class="cncta" id="startBtn2">ابدأ الدرس</button>
+  </header>
+
+  <section class="cnhero">
+    <div class="cnhero-media">
+      <img src="bild-scene.jpg" alt="اتنين بيتقابلوا قدام كافيه في شارع في برلين بالليل" width="900" height="600">
+    </div>
+    <div class="cnhero-body">
+      <div class="hbadges">
+        <span class="hbadge solid">الدرس ١ من ٢٤</span>
+        <span class="hbadge violet">A1.1</span>
+        <span class="hbadge">٣٠ دقيقة</span>
+      </div>
+      <h1 class="de" dir="ltr">Hallo! Ich bin Nicole</h1>
+      <p class="sub">التحيات والتعريف بالنفس — أول درس في منهج Menschen</p>
+      <div class="cnhero-btns">
+        <button class="cnbtn grad" id="startBtn">ابدأ الدرس الأول</button>
+        <button class="cnlink" id="browseBtn">تصفح الدروس <span aria-hidden="true">‹</span></button>
+      </div>
+      <div class="hprog"><i id="pFill"></i></div>
+      <p class="hmeta" id="pText">لسه ما بدأتش</p>
+    </div>
+  </section>
+
+  <section class="cncats">
+    <a class="cncat" href="#" id="cat1">
+      <b>التحيات والتعريف</b>
+      <p>تسلّم وتعرّف نفسك: <em>الاسم، البلد، اللغة،</em> والوداع في أول دقيقة.</p>
+    </a>
+    <a class="cncat" href="#" id="cat2">
+      <b>الأرقام والوقت</b>
+      <p>التليفون والساعة والمواعيد وأيام الأسبوع، من غير ما تفكر كتير.</p>
+    </a>
+    <a class="cncat" href="#" id="cat3">
+      <b>العيلة والشغل</b>
+      <p>أفراد عيلتك، شغلك، والكلمات اللي بتستخدمها <em>كل يوم</em>.</p>
+    </a>
+    <a class="cncat" href="#" id="cat4">
+      <b>في المدينة</b>
+      <p>الأماكن والاتجاهات والمواصلات، وإزاي تسأل وتفهم الرد.</p>
+    </a>
+  </section>
+
+
+  <section class="cnrows" id="lgrid"></section>
+
+  <section class="cnband" id="installBar">
+    <h2>منهج جوته القاهرة كامل</h2>
+    <p><span class="de" dir="ltr">Menschen A1</span> — A1.1 الدروس ١–٨ · A1.2 ٩–١٦ · A1.3 ١٧–٢٤</p>
+    <button class="cnbtn grad" id="installGo">ضيفه على شاشة موبايلك</button>
+    <p class="cnsmall">يفتح أوفلاين من غير نت، وأسرع بكتير.</p>
+  </section>
+
+  <section class="cnfaq">
+    <h2>أسئلة سريعة</h2>
+    <details class="cnq"><summary>الموقع بيشتغل من غير نت؟</summary><p>أيوه. بعد أول فتح، الدرس والكلمات والصور بتتحفظ على موبايلك، وتقدر تذاكر من غير إنترنت.</p></details>
+    <details class="cnq"><summary>إزاي أذاكر الدرس؟</summary><p>ابدأ بكلمات الدرس: اسمع الكلمة، كررها، وبص على الرسمة اللي بتوضح الموقف. بعدها الجمل، وبعدها القواعد، وفي الآخر التمارين.</p></details>
+    <details class="cnq"><summary>الترتيب ده إيه؟</summary><p>نفس ترتيب كورس جوته القاهرة: <span class="de" dir="ltr">A1.1</span> = الدروس ١–٨، <span class="de" dir="ltr">A1.2</span> = ٩–١٦، <span class="de" dir="ltr">A1.3</span> = ١٧–٢٤، على منهج <span class="de" dir="ltr">Menschen A1</span>.</p></details>
+  </section>
+
+  <footer class="cnfoot">
+    <div class="cnflinks">
+      <a href="#" onclick="return false">الرئيسية</a>
+      <a href="#" id="footVocab">كلمات الدروس</a>
+      <a href="#" onclick="return false">المنهج</a>
+      <a href="#" onclick="return false">عن الموقع</a>
+    </div>
+    <p>Deutsch A1 · Menschen · جوته القاهرة — كل الحقوق محفوظة</p>
+  </footer>
+</div>
+<section id="vocab" hidden style="padding:0 20px 40px;max-width:520px;margin:0 auto">
+  <div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px">
+    <button class="backbtn" onclick="goHome()" aria-label="رجوع">›</button>
+    <h2 style="margin:0;font-size:20px">كلمات الدروس</h2>
+  </div>
+  <p class="note">دوس على أي كلمة تسمعها في أي وقت.</p>
+  <button class="btn" id="playVocab">▶️ اسمع الدرس</button>
+  <div id="vocabList"></div>
+</section>
+<div class="toast" id="toast"></div>
+<div id="app" hidden>
+<header id="bar">
+  <div class="pbar"><i id="prog"></i></div>
+  <div class="barrow">
+    <div class="mid"><button class="backbtn" onclick="goHome()" aria-label="رجوع للرئيسية">›</button><span id="step">١ من ١١</span></div>
+    <b class="de" dir="ltr">Lektion 1 · Hallo!</b>
+  </div>
+</header>
+<main>
+<!-- ============ 1: أول تحية ============ -->
+<!-- ============ 1: أول تحية ============ -->
+<!-- ============ 1: أول تحية ============ -->
+<section class="scr on" data-i="0">
+<div id="les">
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="w">كلمات الدرس</button>
+    <button class="tab" data-tab="s">الجمل</button>
+    <button class="tab" data-tab="g">القواعد</button>
+  </nav>
+
+  <!-- ================= كلمات الدرس ================= -->
+  <div class="pane on" id="pane-w">
+    <p class="lead" style="margin-top:0">موقف حقيقي: اتنين بيتقابلوا. دوس على أي حاجة في الصورة تسمعها بالألماني.</p>
+    <div class="scene" id="scene"></div>
+    <p class="note" id="sceneNote">دوس على الراجل، على الست، على الشباك، اللمبة، القمر، أو الأرض — واسمع الكلمة بالألماني.</p>
+
+    <button class="btn ghost" id="playStudy">▶️ اسمع كلمات الدرس كلها</button>
+    <div class="sechead" style="margin:18px 0 8px"><b>كلمات الدرس</b><span class="count" id="wCount">١٤ كلمة</span></div>
+    <div id="studyList"></div>
+
+    <div class="exwrap" id="ex-w"></div>
+  </div>
+
+  <!-- ================= الجمل ================= -->
+  <div class="pane" id="pane-s">
+    <p class="lead" style="margin-top:0">الجمل اللي بتقولها في أول مقابلة. دوس على أي جملة تسمعها، وعلى أي كلمة تشوف معناها.</p>
+    <div id="sentList"></div>
+
+    <div class="sechead" style="margin:20px 0 8px"><b>أول محادثة</b><span class="count">سارة وإسحاق</span></div>
+    <div class="card">
+      <p class="txt" id="dlg"></p>
+      <button class="btn ghost sm" id="playDlg">▶️ اسمع المحادثة</button>
+    </div>
+
+    <div class="sechead" style="margin:20px 0 8px"><b>النطق</b><span class="count">سجّل وقارن</span></div>
+    <div class="card">
+      <p class="txt" style="font-size:20px;margin-bottom:6px">Ich komme aus Ägypten.</p>
+      <p class="lead" style="margin:0">أنا من مصر.</p>
+    </div>
+    <button class="btn ghost" id="playModel">🔊 اسمع النطق</button>
+    <div style="height:10px"></div>
+    <button class="btn" id="recBtn">🎙️ سجّل صوتك</button>
+    <div id="recState" class="note"></div>
+    <div style="height:10px"></div>
+    <button class="btn gold" id="cmpBtn" disabled>▶️ اسمع الاتنين ورا بعض</button>
+    <div class="card soft" style="margin-top:14px">
+      <b>خد بالك من آخر الكلمة</b>
+      <p style="margin:6px 0 0;font-size:15.5px"><span class="de">Ägypten</span> بتتنطق <b>آجِپتن</b> — مش «إيجيبتن». و<span class="de">komme</span> بتتنطق <b>كومِه</b>، الـ<span class="de">r</span> مش موجود.</p>
+    </div>
+
+    <div class="exwrap" id="ex-s"></div>
+  </div>
+
+  <!-- ================= القواعد ================= -->
+  <div class="pane" id="pane-g">
+    <p class="lead" style="margin-top:0">القواعد اللي الدرس بيقوم عليها، بالعربي وبمثال من الدرس.</p>
+    <div id="gramList"></div>
+
+    <div class="sechead" style="margin:20px 0 8px"><b>الحروف</b><span class="count">Ä Ö Ü ß</span></div>
+    <div class="card soft">
+      <b>في ألمانيا هيتسأل: <span class="de" dir="ltr">Wie schreibt man das?</span></b>
+      <p class="note" style="margin:6px 0 10px">دوس على حروف اسمك واسمع التهجئة.</p>
+      <div class="spelled" id="spelled"></div>
+      <div class="letters" id="letters"></div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button class="btn ghost" id="sayName" style="flex:1">🔊 اسمع التهجئة</button>
+        <button class="btn ghost" id="clearName" style="flex:0 0 90px">امسح</button>
+      </div>
+      <p style="margin:12px 0 0"><span class="de">ä</span> = إيه، <span class="de">ö</span> = أُو، <span class="de">ü</span> = إيو، <span class="de">ß</span> = سّ.</p>
+    </div>
+
+    <div class="exwrap" id="ex-g"></div>
+  </div>
+
+  <div class="lfoot">
+    <button class="btn ghost" id="nextTab">التالي: الجمل</button>
+    <button class="btn ghost sm" onclick="goHome()">رجوع للرئيسية</button>
+  </div>
+</div>
+</section>
+</main>
+</div>
+<div class="sheet" id="sheet"><b id="shW"></b><p id="shA" style="margin:6px 0 14px;color:var(--muted)"></p><button class="btn" onclick="hideSheet()">تمام</button></div>
+<script src="lesson.js?v=6411b54a"></script>
+<script src="app.js?v=19cf746c"></script>
+</body>
+</html>
