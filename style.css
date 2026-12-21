@@ -373,3 +373,61 @@ html,body{max-width:100%;overflow-x:hidden}
 /* the one action on the dark banner: accent, so it never blends into the artwork */
 .hero .btn{background:var(--amber);color:#2A1A00;border-color:#B45309;box-shadow:0 4px 0 #8A5A00}
 .hero .btn:active{box-shadow:0 0 0 #8A5A00}
+
+/* ---------- lesson tabs ---------- */
+.tabs{display:flex;gap:6px;margin:6px 0 2px}
+.tab{flex:1;padding:11px 4px;border-radius:12px;border:2px solid var(--edge);background:var(--card);
+  color:var(--muted);font-family:inherit;font-weight:700;font-size:13.5px;box-shadow:0 3px 0 var(--drop)}
+.tab.on{background:var(--orange);border-color:var(--orange-d);color:var(--btnink);box-shadow:0 3px 0 var(--orange-d)}
+.pane{display:none}
+.pane.on{display:block;padding-top:12px}
+.lfoot{display:grid;gap:9px;margin:22px 0 10px}
+
+/* ---------- the lesson scene ---------- */
+.scene{border-radius:var(--r2);overflow:hidden;border:2px solid var(--edge);box-shadow:0 4px 0 var(--drop);background:#0B1230;margin:4px 0 10px}
+.scene svg{display:block;width:100%;height:auto}
+.scene .hot{cursor:pointer}
+.scene .hot:active{opacity:.85}
+.scene .hot circle,.scene .hot rect{transition:opacity .15s}
+
+/* ---------- word cards with their own drawing ---------- */
+.wpic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--card2);
+  border:2px solid var(--edge);display:grid;place-items:center;overflow:hidden}
+.wico{width:38px;height:38px;display:block}
+.wcard .slowwrap{display:flex;gap:6px;margin-inline-start:auto}
+.flags{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.flag em{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:700;font-style:normal}
+.flag{font-family:inherit}
+
+/* ---------- exercises ---------- */
+.exwrap{margin-top:6px}
+.ex.ok{border-color:var(--good)}
+.exq{display:flex;align-items:flex-start;gap:9px;font-weight:700;font-size:15.5px;margin-bottom:10px}
+.exn{flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:var(--card2);border:2px solid var(--edge);
+  display:grid;place-items:center;font-size:12.5px}
+.tickok{margin-inline-start:auto;color:var(--good);font-size:16px}
+.gapline{font-size:17px;margin-bottom:10px;line-height:2;direction:ltr;text-align:left;font-family:'Jakarta','Cairo',sans-serif}
+.slot{display:inline-block;min-width:74px;padding:2px 10px;margin:0 4px;border-bottom:3px solid var(--orange);
+  text-align:center;font-weight:700;color:var(--ink)}
+.slot.filled{border-bottom-style:solid}
+.slot.ok{color:var(--good);border-color:var(--good)}
+.slot.bad{color:var(--bad);border-color:var(--bad)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mitem{padding:11px 8px;border-radius:12px;border:2px solid var(--edge);background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:13.5px;font-weight:700;box-shadow:0 2px 0 var(--drop);min-height:46px}
+.mitem.sel{border-color:var(--orange);background:rgba(245,158,11,.16)}
+.mitem.ok{border-color:var(--good);background:var(--goodbg);color:var(--good)}
+.mitem.bad{border-color:var(--bad);background:var(--badbg)}
+
+/* ---------- grammar tables ---------- */
+.gtable{width:100%;border-collapse:collapse;font-size:14.5px}
+.gtable td{padding:8px 6px;border-top:1px solid var(--edge);vertical-align:top}
+.gtable tr:first-child td{border-top:0}
+.gtable .rk{color:var(--muted);font-size:13px;white-space:nowrap}
+
+/* sentence + dialogue reading alignment */
+.card .w .de{text-align:left;width:100%}
+#dlg{direction:ltr;text-align:left}
+#dlg p{line-height:1.75;margin:0 0 10px!important}
+#dlg w{cursor:pointer}

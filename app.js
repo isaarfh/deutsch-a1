@@ -90,14 +90,16 @@
 
   /* ---------- home numbers ---------- */
   function paintHome() {
-    var s = savedScreen(), st = readSt();
-    var pct = started() ? Math.round((s + 1) / N * 100) : 0;
+    var st = readSt();
+    var dn = st.done || {};
+    var got = ((dn.w || []).length + (dn.s || []).length + (dn.g || []).length);
+    var pct = Math.round(got / 12 * 100);
     if ($('pFill')) $('pFill').style.width = pct + '%';
-    if ($('pText')) $('pText').textContent = started()
-      ? 'وصلت لشاشة ' + ar(s + 1) + ' من ' + ar(N)
+    if ($('pText')) $('pText').textContent = got
+      ? 'خلصت ' + ar(got) + ' من ' + ar(12) + ' تمرين'
       : 'لسه ما بدأتش';
     var sb = $('startBtn');
-    if (sb) sb.textContent = started() ? 'كمّل من شاشة ' + ar(s + 1) : 'ابدأ الدرس الأول';
+    if (sb) sb.textContent = got ? 'كمّل الدرس' : 'ابدأ الدرس الأول';
   }
 
   /* ---------- routing ---------- */
