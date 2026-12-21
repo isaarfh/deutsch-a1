@@ -3,6 +3,7 @@
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function $(id) { return document.getElementById(id); }
+  var N = (typeof window.TOTAL === 'number') ? window.TOTAL : 11;
 
   var LESSONS = [
     ['Hallo! Ich bin Nicole …', 'التحيات والتعريف بالنفس', 'A1.1'],
@@ -33,7 +34,7 @@
 
   function readNum(k) { try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch (e) { return 0; } }
   function readSt() { try { return JSON.parse(localStorage.getItem('m1') || '{}'); } catch (e) { return {}; } }
-  function savedScreen() { return Math.min(Math.max(readNum('m1scr'), 0), 10); }
+  function savedScreen() { return Math.min(Math.max(readNum('m1scr'), 0), N - 1); }
   function started() { return savedScreen() > 0 || (readSt().words || 0) > 0; }
 
   /* ---------- toast ---------- */
@@ -117,7 +118,7 @@
   function paintChips(cur) {
     var box = $('chips'); if (!box) return;
     if (!box.children.length) {
-      for (var i = 0; i < 11; i++) {
+      for (var i = 0; i < N; i++) {
         (function (i) {
           var c = document.createElement('button');
           c.className = 'chip'; c.textContent = ar(i + 1);
@@ -184,7 +185,7 @@
   /* ---------- boot ---------- */
   var isLesson = /lektion/.test(location.hash);
   var mScreen = (location.hash.match(/lektion-\d+\/(\d+)/) || [])[1];
-  if (isLesson) { openLesson(mScreen !== undefined ? Math.min(+mScreen, 10) : savedScreen()); }
+  if (isLesson) { openLesson(mScreen !== undefined ? Math.min(+mScreen, N - 1) : savedScreen()); }
   else { showHome(); }
   if (typeof window.cur === 'number') paintChips(window.cur);
 })();

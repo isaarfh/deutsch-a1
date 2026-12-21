@@ -272,6 +272,7 @@ details.why p:first-of-type{margin-top:10px}
 
 /* ---- task / quiz ---- */
 .q{font-size:17px;font-weight:700;margin:18px 0 10px;line-height:1.6}
+.q{text-align:right;text-justify:none}
 .optlist{display:grid;gap:8px;margin-bottom:10px}
 .card.big .w b{font-size:22px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

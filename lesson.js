@@ -1,7 +1,7 @@
 /* ===== lesson 1 engine ===== */
 var AR = '٠١٢٣٤٥٦٧٨٩';
 function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
-var TOTAL = 11, cur = 0;
+var TOTAL = 13, cur = 0;
 var st = { words: 0, sent: 0, rec: 0 };
 try { var s0 = JSON.parse(localStorage.getItem('m1') || '{}'); st = { words: s0.words || 0, sent: s0.sent || 0, rec: s0.rec || 0 }; } catch (e) { }
 function save() { try { localStorage.setItem('m1', JSON.stringify(st)); } catch (e) { } }
@@ -28,7 +28,7 @@ function go(n) {
   if (p) p.style.width = ((n + 1) / TOTAL * 100) + '%';
   var s = document.getElementById('step');
   if (s) s.textContent = ar(n + 1) + ' من ' + ar(TOTAL);
-  if (n === 10) buildStats();
+  if (n === TOTAL - 1) buildStats();
 }
 
 /* ---------- audio cards ---------- */
@@ -49,19 +49,19 @@ var TASKS = {
     { q: 'الساعة ٨ الصبح، تقول إيه؟', opts: ['Guten Morgen', 'Guten Abend', 'Tschüss'], a: 0, hint: 'الصبح = Morgen، وAbend = مساء.' }] },
   q3: { next: 3, label: 'التالي', items: [
     { q: 'كمّل: Ich ___ Sara.', opts: ['heiße', 'heißt', 'heißen'], a: 0, hint: 'مع ich بنقول heiße، ومع du بنقول heißt.' }] },
-  q4: { next: 4, label: 'التالي', items: [
+  q4: { next: 5, label: 'التالي', items: [
     { q: 'بتكلم مديرك في الشغل، تسأله عن اسمه إزاي؟', opts: ['Wie heißen Sie?', 'Wie heißt du?', 'Wie heiße ich?'], a: 0, hint: 'مع الرسمي بنستخدم Sie: Wie heißen Sie?' }] },
-  q5: { next: 5, label: 'التالي', items: [
-    { q: 'إنت من مصر. قولها صح:', opts: ['Ich komme aus Ägypten.', 'Ich komme aus der Ägypten.', 'Ich komme von Ägypten.'], a: 0, hint: 'البلد من غير أداة: aus Ägypten. الـ der بتيجي مع المؤنث بس زي aus der Türkei.' }] },
-  q6: { next: 6, label: 'التالي', items: [
+  q5: { next: 6, label: 'التالي', items: [
+    { q: 'إنت من مصر. قولها صح:', opts: ['Ich komme aus Ägypten.', 'Ich komme aus der Ägypten.', 'Ich komme von Ägypten.'], a: 0, hint: 'البلد من غير أداة: aus Ägypten. أداة der بتيجي مع المؤنث بس زي aus der Türkei.' }] },
+  q6: { next: 8, label: 'التالي', items: [
     { q: '«Woher kommst du?» يعني إيه؟', opts: ['إنت منين؟', 'إنت اسمك إيه؟', 'إنت ساكن فين؟'], a: 0, hint: 'Woher = منين، وWo = فين.' }] },
-  q7: { next: 7, label: 'التالي', items: [
+  q7: { next: 9, label: 'التالي', items: [
     { q: 'سارة منين؟', opts: ['ألمانيا', 'مصر', 'سويسرا'], a: 0, hint: 'قالت: Ich komme aus Deutschland.' }] },
-  q8: { next: 8, label: 'التالي', items: [
-    { q: 'حرف r في «komme» بيتنطق؟', opts: ['مش بيتنطق خالص', 'r عادية', 'غين'], a: 0, hint: 'komme = كومِه، الـr مش مسموعة.' }] },
-  q9: { next: 9, label: 'التالي', items: [
+  q8: { next: 10, label: 'التالي', items: [
+    { q: 'حرف r في «komme» بيتنطق؟', opts: ['مش بيتنطق خالص', 'r عادية', 'غين'], a: 0, hint: 'komme = كومِه، الr مش مسموعة.' }] },
+  q9: { next: 11, label: 'التالي', items: [
     { q: 'حرف Ä بيتنطق إزاي؟', opts: ['إيه', 'آ', 'أُو'], a: 0, hint: 'Ä = إيه، Ö = أُو، Ü = إيو.' }] },
-  q10: { next: 10, label: 'شوف نتيجتك', items: [
+  q10: { next: 12, label: 'شوف نتيجتك', items: [
     { q: '«مساء الخير» بالألماني؟', opts: ['Guten Abend', 'Guten Morgen', 'Guten Tag'], a: 0, hint: 'Abend = مساء.' },
     { q: 'كمّل: Ich ___ aus Ägypten.', opts: ['komme', 'kommst', 'kommen'], a: 0, hint: 'مع ich: komme.' },
     { q: 'عايز تسأل صاحبك عن اسمه:', opts: ['Wie heißt du?', 'Wie heißen Sie?', 'Wie heiße ich?'], a: 0, hint: 'مع صاحبك: du → heißt.' },
@@ -138,14 +138,15 @@ function makeBlocks(cfg) {
     if (got.join(' ') === cfg.target.join(' ')) {
       fb.className = 'fb ok'; fb.textContent = '✓ صح! ' + cfg.target.join(' ');
       say(cfg.target.join(' ')); st.sent++; save();
+      if (cfg.nx) { var nb = document.getElementById(cfg.nx); if (nb) nb.hidden = false; }
     } else {
       fb.className = 'fb bad';
       fb.textContent = 'لسه مش مظبوطة. ' + cfg.hint + ' جرّب تاني.';
     }
   });
 }
-makeBlocks({ ans: 'ans2', pool: 'pool2', fb: 'fb2', target: ['Wie', 'heißt', 'du?'], items: ['heißt', 'du?', 'Wie'], hint: 'السؤال يبدأ بـ Wie.', check: document.getElementById('chk2') });
-makeBlocks({ ans: 'ans', pool: 'pool', fb: 'fb5', target: ['Ich', 'komme', 'aus', 'Ägypten.'], items: ['komme', 'Ägypten.', 'Ich', 'aus'], hint: 'الفعل komme بيجي بعد Ich على طول.', check: document.getElementById('chk5') });
+makeBlocks({ ans: 'ans2', pool: 'pool2', fb: 'fb2', target: ['Wie', 'heißt', 'du?'], items: ['heißt', 'du?', 'Wie'], hint: 'السؤال يبدأ بكلمة Wie.', check: document.getElementById('chk2'), nx: 'nx2' });
+makeBlocks({ ans: 'ans', pool: 'pool', fb: 'fb5', target: ['Ich', 'komme', 'aus', 'Ägypten.'], items: ['komme', 'Ägypten.', 'Ich', 'aus'], hint: 'الفعل komme بيجي بعد Ich على طول.', check: document.getElementById('chk5'), nx: 'nx5' });
 
 /* ---------- flags ---------- */
 var COUNTRIES = [
@@ -263,7 +264,10 @@ if (sa) sa.addEventListener('click', function () {
 });
 
 /* ---------- boot ---------- */
+var WORDS = ['Guten Tag','Guten Morgen','Guten Abend','Tschüss','Hallo','heiße','heißt','du','Sie','komme','aus','Woher',
+  'Deutschland','Ägypten','Österreich','die Schweiz','Spanien','Italien','Frankreich','Polen','spreche','Deutsch','Englisch'];
 (function () {
+  if (st.words < WORDS.length) { st.words = WORDS.length; save(); }
   var m = (location.hash || '').match(/lektion-\d+\/(\d+)/);
   var saved = 0;
   try { saved = parseInt(localStorage.getItem('m1scr') || '0', 10) || 0; } catch (e) { }
