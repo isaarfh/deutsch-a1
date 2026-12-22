@@ -510,6 +510,13 @@ html,body{max-width:100%;overflow-x:hidden}
 #home .cnrowhead{text-align:center;margin:26px 0 14px;padding:0 20px}
 #home .cnrowhead b{display:block;font-family:'Jakarta',sans-serif;font-size:17px;font-weight:800;color:#fff;letter-spacing:-.2px}
 #home .cnrowhead span{display:block;font-size:11.5px;color:var(--cn-mut);margin-top:2px}
+/* three stat cards under the A1.1 heading: big number over a small label */
+#home .cnstats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 20px 16px}
+#home .cnstat{background:#150b2c;border:1px solid rgba(255,255,255,.10);border-radius:12px;
+  padding:11px 6px 9px;text-align:center}
+#home .cnstat b{display:block;font-family:'Jakarta',sans-serif;font-size:19px;font-weight:800;
+  line-height:1.1;color:#fff;letter-spacing:-.3px}
+#home .cnstat span{display:block;font-size:10.5px;color:var(--cn-mut);margin-top:4px}
 #home .cnscroll{display:flex;gap:12px;overflow-x:auto;padding:0 20px 6px;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 #home .cnscroll::-webkit-scrollbar{display:none}
@@ -653,44 +660,93 @@ html,body{max-width:100%;overflow-x:hidden}
   #home .cncta{display:none}
   #home .cncourse .cntxt b{font-size:13.5px}
 }
-/* posters: two ribbons on the edge (lesson number + real word count) */
-#home .cnp-ribs{position:absolute;top:44px;inset-inline-end:0;z-index:3;
-  display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
-#home .cnp-ribs>span{display:block;padding:4px 10px 4px 9px;border-radius:8px 0 0 8px;
-  font-size:10.5px;font-weight:800;line-height:1.25;color:#fff;white-space:nowrap;
-  box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#home .cnp-r1{background:var(--cn-grad)}
-#home .cnp-r2{background:rgba(9,4,22,.82);border:1px solid rgba(255,255,255,.22);border-inline-end:0}
-#home .cnp-r2.off{background:rgba(9,4,22,.62);border-color:rgba(255,255,255,.14);color:#b9b3cc;font-weight:700}
+/* posters: no overlay ribbons on the artwork; labels sit under it */
 
 
 /* ---------- poster card: rebuilt to CimaNow's measured anatomy ---------- */
 /* card: 150x220, radius 12, image radius 10, 15px gap (CimaNow owl-item 150x220, margin 15) */
-#home .cnscroll{gap:15px;scroll-padding-inline:20px}
-#home .cnposter{flex:0 0 150px;width:150px}
-#home .cnp-art{width:150px;height:220px;border-radius:12px;overflow:visible;box-shadow:none;
-  border:1px solid rgba(255,255,255,.16);background-color:#170a33;background-clip:padding-box}
+#home .cnscroll{gap:22px;scroll-padding-inline:20px}
+#home .cnposter{flex:0 0 174px;width:174px}
+/* poster: full card, exact 2:3 (174x261); all four chips overlay the top of the image */
+#home .cnp-art{width:174px;height:261px;border-radius:12px;overflow:visible;box-shadow:none;
+  border:1px solid rgba(255,255,255,.16);background-color:#170a33;background-clip:padding-box;
+  background-position:50% 50%}
 #home .cnp-art::after{display:none}
 #home .cnposter.live .cnp-art{box-shadow:none;border-color:rgba(255,255,255,.28)}
-#home .cnp-num{font-size:52px;color:rgba(255,255,255,.13)}
-/* level badge: CimaNow's year badge position (top-right) */
-#home .cnp-badge{top:5px;inset-inline-start:5px;inset-inline-end:auto;font-size:11px;font-weight:700;
-  padding:2px 6px;border-radius:10px;background:#FFC107;border:0;color:#1A1030;line-height:1.2}
-/* state tag: same pill family, bottom-left */
-#home .cnp-state{bottom:6px;inset-inline-end:6px;inset-inline-start:auto;font-size:10px;font-weight:700;
-  padding:3px 8px;border-radius:10px;background:rgba(9,4,22,.78);border:0;color:#fff}
-#home .cnposter.live .cnp-state{background:#7D4AFF}
-/* ribbons: CimaNow li tags - protrude 10px past the card edge, notched inner end */
-#home .cnp-ribs{position:absolute;left:0;right:auto;top:4px;z-index:3;gap:0;
-  display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
-#home .cnp-ribs>span{flex:0 0 auto;display:flex;align-items:center;height:34px;padding:0 16px 10px 11px;
-  font-size:12px;font-weight:600;line-height:1;color:#fff;background:#7D4AFF;
-  border-radius:10px 0 0 0;box-shadow:none;white-space:nowrap;
-  clip-path:polygon(100% 0,0 0,0 calc(100% - 10px),10px 100%,10px calc(100% - 10px),100% calc(100% - 10px),calc(100% - 5px) calc(50% - 5px))}
-#home .cnp-ribs>span+span{margin-top:-2px}
-#home .cnp-ribs>span.cnp-r1{background:#7D4AFF}
-#home .cnp-ribs>span.cnp-r2{background:#F44336}
-#home .cnp-ribs>span.cnp-r2.off{background:#3A2E5C;color:#C4BBDA}
+#home .cnp-num{font-size:56px;color:rgba(255,255,255,.13)}
+/* one chip row over the top of the poster: lesson (right) + word count (left); A1.1 badge sits bottom-left,
+   locked card adds قريبًا bottom-right */
+#home .cnp-top{position:absolute;right:0;top:0;z-index:3;pointer-events:none}
+/* CimaNow ribbon tabs, mirrored for Arabic: stacked at the poster's top-right corner, hanging off
+   the right edge, chevron notch on the inner (left) end so it falls after the words, not into them. */
+#home .cnp-r1,#home .cnp-r2{position:absolute;right:-12px;height:30px;line-height:20px;font-size:12px;
+  font-weight:700;padding:0 16px;color:#fff;white-space:nowrap;border:0;box-shadow:none;display:block;
+  border-radius:0 12px 0 0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,calc(100% - 10px) calc(100% - 10px),0 calc(100% - 10px),5px calc(50% - 5px))}
+#home .cnp-r1{top:0;background:#7D4AFF}
+#home .cnp-r2{top:31px;background:#F44336}
+#home .cnp-r2.off{background:#3A2E5C;color:#C4BBDA}
+/* bottom capsules: CimaNow year-pill geometry */
+#home .cnp-badge,#home .cnp-state{position:absolute;bottom:5px;top:auto;z-index:3;font-size:12px;line-height:12px;
+  font-weight:700;padding:2px 5px;border-radius:10px;white-space:nowrap;box-shadow:none}
+#home .cnp-badge{inset-inline-start:auto;inset-inline-end:auto;left:5px;right:auto;top:auto;bottom:5px;background:#FFC107;color:#130438}
+#home .cnp-state{inset-inline-start:auto;inset-inline-end:auto;right:5px;left:auto;top:auto;bottom:5px;background:rgba(9,4,22,.82);color:#fff}
+#home .cnp-state.off{background:#3A2E5C;color:#C4BBDA}
 /* title row under the card */
 #home .cnp-title{font-size:11.5px;margin-top:6px;line-height:1.3}
 #home .cnp-ar{font-size:10.5px;margin-top:1px}
+
+/* ===== word list: Preply-style rows ===== */
+#les .whead{background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:12px 14px;margin:2px 0 12px}
+#les .whead-t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#les .whead-t b{font-size:16px;font-weight:800}
+#les .whead-p{margin:6px 0 10px;font-size:12px;color:var(--muted);line-height:1.7}
+#les .wfilter{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+#les .wfilter::-webkit-scrollbar{display:none}
+#les .wchip{flex:0 0 auto;border:1px solid var(--edge);background:transparent;color:var(--muted);
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:5px 11px;border-radius:50px;cursor:pointer}
+#les .wchip.on{background:var(--orange);color:var(--btnink);border-color:transparent}
+#les .wlist{display:flex;flex-direction:column;gap:8px}
+#les .wrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--edge);
+  border-radius:14px;padding:9px 11px;cursor:pointer}
+#les .wst{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:50px;
+  background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
+#les .wst[data-state="ing"]{background:rgba(125,74,255,.20);color:#C9B6FF}
+#les .wst[data-state="done"]{background:rgba(52,211,153,.18);color:#6EE7B7}
+#les .wtx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+#les .wtx b{font-size:16.5px;font-weight:700;line-height:1.3}
+#les .wtx i{font-style:normal;font-size:12.5px;color:var(--muted);line-height:1.45}
+#les .wthumb{flex:0 0 42px;width:42px;height:42px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05)}
+#les .wthumb img{width:100%;height:100%;object-fit:cover;display:block}
+#les .wbtns{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+#les .wplay,#les .wslow{font-family:'Cairo',sans-serif;border:1px solid var(--edge);background:transparent;
+  color:var(--ink);border-radius:9px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;line-height:1.5}
+#les .wslow{color:var(--muted);font-size:10px}
+
+/* ===== exercises: one question at a time ===== */
+#les .excard[hidden]{display:none!important}
+#les .exnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
+#les .exstep{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+#les .exnav .btn{width:100%;margin:0}
+#les .exnav .btn[disabled]{opacity:.4}
+#les .excard .fb:empty{display:none}
+#les .excard .exb > .btn:first-child{display:block;width:auto;min-width:160px;margin:0 auto 14px}
+#les .mnote{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+/* ===== home: the level you are in opens into a grid ===== */
+#home .cnrow:first-child .cnscroll{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;
+  overflow:visible;padding:0 20px 6px;scroll-snap-type:none}
+#home .cnrow:first-child .cnposter{width:100%;flex:none}
+#home .cnrow:first-child .cnp-art{width:100%;height:auto;aspect-ratio:174/261}
+
+/* word detail card (screen 12): the word you tapped, opened up */
+.shcard{position:relative;display:block;text-align:center;padding:2px 0 0}
+.shx{position:absolute;left:0;top:-4px;background:none;border:0;color:var(--muted);font-size:26px;line-height:1;padding:6px 8px;cursor:pointer}
+.shk{display:inline-block;font-size:12px;font-weight:700;color:var(--muted);background:var(--card);
+  border:1px solid var(--edge2);border-radius:9px;padding:3px 10px;margin:0 0 12px}
+.shcard b#shW{display:block;font-size:33px;line-height:1.15;letter-spacing:-.4px;margin:0 0 8px;text-align:center;color:var(--ink)}
+.shcard p#shA{margin:0 0 12px;font-size:17px;line-height:1.4;color:var(--ink);opacity:.92;text-align:center}
+.shcard .shs{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 18px;text-align:center}
+.shb{display:flex;gap:10px;justify-content:center;margin:0 0 12px}
+.shb .btn{flex:1;max-width:170px}
+.shp{display:block;width:100%}

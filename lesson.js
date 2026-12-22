@@ -140,7 +140,14 @@ function exCard(ex, key, i) {
   var fb = document.createElement('div'); fb.className = 'fb'; c.appendChild(fb);
   if (done(key, i)) { body.innerHTML = '<div class="note" style="margin:0">خلصتها ✓</div>'; return c; }
 
-  function win(msg) { fb.className = 'fb ok'; fb.textContent = msg; c.classList.add('ok'); mark(key, i); }
+  var covers = wordsInEx(ex);
+  function win(msg) {
+    fb.className = 'fb ok'; fb.textContent = msg; c.classList.add('ok'); mark(key, i);
+    st.wok = st.wok || {};
+    for (var q = 0; q < covers.length; q++) st.wok[covers[q]] = 1;
+    save(); paintAllWords();
+    try { c.dispatchEvent(new CustomEvent('exwin')); } catch (e) { }
+  }
   function lose(msg) { fb.className = 'fb bad'; fb.textContent = msg; }
 
   if (ex.type === 'mc' || ex.type === 'listen') {
@@ -217,32 +224,41 @@ function exCard(ex, key, i) {
     var sel = null, solved = 0;
     var rights = ex.pairs.map(function (p, k) { return [p[1], k]; });
     rights.sort(function () { return Math.random() - .5; });
+    function tap(b, col) {
+      if (b.classList.contains('ok')) return;
+      if (sel && sel.el === b) { b.classList.remove('sel'); sel = null; return; }
+      if (!sel || sel.col === col) {
+        if (sel) sel.el.classList.remove('sel');
+        sel = { el: b, k: b.dataset.k, col: col };
+        b.classList.add('sel');
+        fb.className = 'fb'; fb.textContent = '';
+        return;
+      }
+      if (sel.k === b.dataset.k) {
+        sel.el.classList.remove('sel'); sel.el.classList.add('ok'); b.classList.add('ok');
+        sel = null; solved++;
+        fb.className = 'fb ok'; fb.textContent = 'صح ✓ ' + ar(solved) + ' من ' + ar(ex.pairs.length);
+        if (solved === ex.pairs.length) win('كلهم صح ✓');
+      } else {
+        lose('مش دي. جرّب تاني.');
+        b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 700);
+      }
+    }
     ex.pairs.forEach(function (p, k) {
       var b = document.createElement('button'); b.className = 'mitem'; b.textContent = p[0]; b.setAttribute('dir', 'ltr');
       b.dataset.k = k;
-      b.addEventListener('click', function () {
-        if (b.classList.contains('ok')) return;
-        document.querySelectorAll('.mitem.sel').forEach(function (x) { x.classList.remove('sel'); });
-        b.classList.add('sel'); sel = b;
-      });
+      b.addEventListener('click', function () { tap(b, 0); });
       left.appendChild(b);
     });
     rights.forEach(function (r) {
       var b = document.createElement('button'); b.className = 'mitem'; b.textContent = r[0]; b.dataset.k = r[1];
-      b.addEventListener('click', function () {
-        if (!sel) { lose('اختار من الشمال الأول.'); return; }
-        if (b.classList.contains('ok')) return;
-        if (sel.dataset.k === b.dataset.k) {
-          sel.classList.remove('sel'); sel.classList.add('ok'); b.classList.add('ok');
-          sel = null; solved++;
-          fb.className = 'fb ok'; fb.textContent = 'صح ✓ ' + solved + ' من ' + ex.pairs.length;
-          if (solved === ex.pairs.length) win('كلهم صح ✓');
-        } else { lose('مش دي. جرّب تاني.'); b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 700); }
-      });
+      b.addEventListener('click', function () { tap(b, 1); });
       right.appendChild(b);
     });
     wrap.appendChild(left); wrap.appendChild(right);
     body.appendChild(wrap);
+    var mnote = document.createElement('div'); mnote.className = 'mnote'; mnote.textContent = 'ابدأ من أي عمود.';
+    body.appendChild(mnote);
   }
   return c;
 }
@@ -254,7 +270,58 @@ function renderEx(key) {
   head.className = 'sechead'; head.style.margin = '22px 0 8px';
   head.innerHTML = '<b>تمارين</b><span class="count">' + ar(EX[key].length) + ' تمارين</span>';
   host.appendChild(head);
-  EX[key].forEach(function (ex, i) { host.appendChild(exCard(ex, key, i)); });
+  var flow = document.createElement('div'); flow.className = 'exflow';
+  var cards = EX[key].map(function (ex, i) {
+    var c = exCard(ex, key, i); c.classList.add('excard'); flow.appendChild(c); return c;
+  });
+  host.appendChild(flow);
+  var nav = document.createElement('div'); nav.className = 'exnav';
+  var step = document.createElement('span'); step.className = 'exstep';
+  var prev = document.createElement('button'); prev.className = 'btn ghost sm'; prev.textContent = 'السابق';
+  var next = document.createElement('button'); next.className = 'btn ghost sm'; next.textContent = 'التالي';
+  nav.appendChild(step); nav.appendChild(prev); nav.appendChild(next);
+  host.appendChild(nav);
+  var cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(i, cards.length - 1));
+    cards.forEach(function (c, k) { c.hidden = k !== cur; });
+    step.textContent = ar(cur + 1) + ' من ' + ar(cards.length);
+    prev.disabled = cur === 0;
+    next.disabled = cur === cards.length - 1;
+  }
+  prev.addEventListener('click', function () { show(cur - 1); });
+  next.addEventListener('click', function () { show(cur + 1); });
+  cards.forEach(function (c, k) {
+    c.addEventListener('exwin', function () { setTimeout(function () { if (k < cards.length - 1) show(k + 1); }, 1100); });
+  });
+  show(0);
+}
+
+/* ---------- real word progress: words an exercise covers ---------- */
+var WORD_IX = {};
+function normW(w) { return w.replace(/…/g, '').replace(/\s+/g, ' ').trim(); }
+WORDS.forEach(function (w, i) { WORD_IX[normW(w[0]).toLowerCase()] = i; });
+function wordsInEx(ex) {
+  var t = [];
+  ['q', 'say'].forEach(function (k) { if (ex[k]) t.push(String(ex[k])); });
+  ['opts', 'parts', 'words', 'answer'].forEach(function (k) { if (ex[k]) t = t.concat(ex[k]); });
+  if (ex.pairs) ex.pairs.forEach(function (p) { t = t.concat(p); });
+  var blob = ' ' + t.join(' ') + ' ';
+  var out = [];
+  for (var key in WORD_IX) {
+    var re = new RegExp('(^|[^A-Za-zÄÖÜäöüß])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^A-Za-zÄÖÜäöüß])', 'i');
+    if (re.test(blob)) out.push(WORD_IX[key]);
+  }
+  return out;
+}
+function wordState(i) {
+  if (st.wok && st.wok[i]) return 'done';
+  if ((st.wplay || [])[i]) return 'ing';
+  return 'new';
+}
+function paintAllWords() {
+  var rows = document.querySelectorAll('#studyList .wrow');
+  for (var i = 0; i < rows.length; i++) paintWst(rows[i], +rows[i].getAttribute('data-i'));
 }
 
 /* ---------- word cards: picture + German + Arabic ---------- */
@@ -265,24 +332,58 @@ function iconSVG(w) {
 }
 function wordCard(w, i) {
   var c = document.createElement('div');
-  c.className = 'wcard';
+  c.className = 'wrow';
   var spoken = w[3] || w[0].replace(/…/g, '');
   c.setAttribute('data-say', spoken);
-  c.innerHTML = '<span class="wpic">' + iconSVG(w[0]) + '</span>' +
-    '<div class="tx"><div class="de">' + artify(w[0]) + '</div><div class="ar">' + w[1] + '</div></div>' +
-    '<div class="slowwrap"><div class="spk">🔊</div><div class="spk slow" role="button" aria-label="ببطء">بطيء</div></div>';
-  c.addEventListener('click', function () {
-    say(spoken); st.words++; save();
-    var k = c.querySelector('.spk'); k.textContent = '🔉';
-    setTimeout(function () { k.textContent = '🔊'; }, 700);
+  c.setAttribute('data-i', i);
+  c.innerHTML =
+    '<span class="wst">جديد</span>' +
+    '<span class="wtx"><b class="de">' + artify(w[0]) + '</b><i>' + w[1] + '</i></span>' +
+    '<span class="wthumb">' + iconSVG(w[0]) + '</span>' +
+    '<span class="wbtns"><button class="wplay" aria-label="اسمع">🔊</button>' +
+    '<button class="wslow" aria-label="ببطء">بطيء</button></span>';
+  function plays() { st.wplay = st.wplay || []; st.wplay[i] = (st.wplay[i] || 0) + 1; save(); paintWst(c, i); }
+  c.addEventListener('click', function (e) {
+    if (e.target.closest('.wslow')) { say(spoken, null, .5); st.words++; save(); plays(); return; }
+    if (e.target.closest('.wplay')) { say(spoken); st.words++; save(); plays(); return; }
+    say(spoken); st.words++; save(); plays();
+    showSheet(w[0], w[1]);
   });
-  c.querySelector('.slow').addEventListener('click', function (e) { e.stopPropagation(); say(spoken, null, .5); st.words++; save(); });
+  paintWst(c, i);
   return c;
+}
+function paintWst(c, i) {
+  var p = c.querySelector('.wst'); if (!p) return;
+  var s2 = wordState(i);
+  p.textContent = s2 === 'done' ? 'اتعلمت' : (s2 === 'ing' ? 'بتتعلم' : 'جديد');
+  p.setAttribute('data-state', s2);
+  c.setAttribute('data-state', s2);
 }
 function fillWords() {
   var host = $('studyList'); if (!host) return;
   host.innerHTML = '';
-  WORDS.forEach(function (w, i) { host.appendChild(wordCard(w, i)); });
+  var head = document.createElement('div');
+  head.className = 'whead';
+  head.innerHTML = '<div class="whead-t"><b>كلمات الدرس</b><span class="count">' + ar(WORDS.length) + ' كلمة</span></div>' +
+    '<p class="whead-p">دوس تسمع الكلمة. ولو حلّيت تمرين فيها صح، تتحسب اتعلمت.</p>' +
+    '<div class="wfilter">' +
+    '<button class="wchip on" data-f="all">الكل</button>' +
+    '<button class="wchip" data-f="new">جديد</button>' +
+    '<button class="wchip" data-f="ing">بتتعلم</button>' +
+    '<button class="wchip" data-f="done">اتعلمت</button></div>';
+  host.appendChild(head);
+  var list = document.createElement('div'); list.className = 'wlist'; host.appendChild(list);
+  WORDS.forEach(function (w, i) { list.appendChild(wordCard(w, i)); });
+  head.querySelectorAll('.wchip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      head.querySelectorAll('.wchip').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.getAttribute('data-f');
+      list.querySelectorAll('.wrow').forEach(function (r) {
+        r.hidden = !(f === 'all' || r.getAttribute('data-state') === f);
+      });
+    });
+  });
   var cbox = document.createElement('div');
   cbox.className = 'flags'; cbox.id = 'flags';
   host.appendChild(cbox);
@@ -300,7 +401,23 @@ function fillWords() {
 }
 
 /* ---------- sheet ---------- */
-function showSheet(w, a) { $('shW').textContent = w; $('shA').textContent = a; $('sheet').classList.add('on'); }
+function showSheet(w, a) {
+  var rec = null;
+  for (var i = 0; i < WORDS.length; i++) { if (WORDS[i][0] === w) { rec = WORDS[i]; break; } }
+  var k = $('shK'); if (k) { k.textContent = rec ? rec[2] : ''; k.hidden = !rec; }
+  $('shW').textContent = w;
+  $('shA').textContent = a;
+  var s = $('shS');
+  if (s) { if (rec && rec[3]) { s.textContent = rec[3]; s.hidden = false; } else { s.textContent = ''; s.hidden = true; } }
+  $('sheet').classList.add('on');
+}
+function wireSheet() {
+  var pl = $('shPlay'), sl = $('shSlow'), pr = $('shPrac'), bg = $('sheet');
+  if (pl) pl.onclick = function () { say($('shW').textContent); };
+  if (sl) sl.onclick = function () { say($('shW').textContent, null, .5); };
+  if (pr) pr.onclick = function () { hideSheet(); var e = $('ex-w'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  if (bg) bg.addEventListener('click', function (e) { if (e.target === bg) hideSheet(); });
+}
 function hideSheet() { $('sheet').classList.remove('on'); }
 
 /* ---------- sentences ---------- */
@@ -459,7 +576,7 @@ window.renderVocab = function () { paintProgress(); };
       setTimeout(function () { h.classList.remove('tap'); }, 320);
     });
   }
-  fillWords(); fillSent(); fillDlg(); fillGram(); wireRec(); wireLetters();
+  fillWords(); fillSent(); fillDlg(); fillGram(); wireRec(); wireLetters(); wireSheet();
   renderEx('w'); renderEx('s'); renderEx('g');
   document.querySelectorAll('.tab').forEach(function (b) {
     b.addEventListener('click', function () { setTab(b.dataset.tab); });

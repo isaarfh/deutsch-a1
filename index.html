@@ -14,7 +14,7 @@
 <title>الألماني A1 — Menschen · جوته القاهرة</title>
 <script>try{if(localStorage.getItem('themeV')!=='2'){localStorage.setItem('themeV','2');localStorage.setItem('theme','dark')}document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <link rel="preload" href="fonts/readex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=defeca3d">
+<link rel="stylesheet" href="style.css?v=5fa0caa4">
 </head>
 <body>
 <div id="home">
@@ -146,7 +146,6 @@
     <p class="note" id="sceneNote">دوس على الراجل، على الست، على الشباك، اللمبة، القمر، أو الأرض — واسمع الكلمة بالألماني.</p>
 
     <button class="btn ghost" id="playStudy">▶️ اسمع كلمات الدرس كلها</button>
-    <div class="sechead" style="margin:18px 0 8px"><b>كلمات الدرس</b><span class="count" id="wCount">١٤ كلمة</span></div>
     <div id="studyList"></div>
 
     <div class="exwrap" id="ex-w"></div>
@@ -211,8 +210,16 @@
 </section>
 </main>
 </div>
-<div class="sheet" id="sheet"><b id="shW"></b><p id="shA" style="margin:6px 0 14px;color:var(--muted)"></p><button class="btn" onclick="hideSheet()">تمام</button></div>
-<script src="lesson.js?v=6411b54a"></script>
-<script src="app.js?v=a77318e8"></script>
+<div class="sheet" id="sheet"><div class="shcard">
+<button class="shx" onclick="hideSheet()" aria-label="قفل">×</button>
+<span class="shk" id="shK"></span>
+<b id="shW" dir="ltr"></b>
+<p id="shA"></p>
+<p class="shs" id="shS" dir="ltr"></p>
+<div class="shb"><button class="btn" id="shPlay">🔊 اسمع</button><button class="btn ghost" id="shSlow">بطيء</button></div>
+<button class="btn ghost shp" id="shPrac">تدرب عليها</button>
+</div></div>
+<script src="lesson.js?v=be00365c"></script>
+<script src="app.js?v=bbc63640"></script>
 </body>
 </html>

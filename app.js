@@ -65,6 +65,17 @@
       head.className = 'cnrowhead';
       head.innerHTML = '<b>' + R[0] + '</b><span>' + R[1] + '</span>';
       sec.appendChild(head);
+      if (R[0] === 'A1.1') {
+        var totalWords = 0;
+        for (var k in LESSON_WORDS) { if (LESSON_WORDS[k]) totalWords += LESSON_WORDS[k]; }
+        var stats = document.createElement('div');
+        stats.className = 'cnstats';
+        stats.innerHTML =
+          '<div class="cnstat"><b>' + ar(totalWords) + '</b><span>كلمة</span></div>' +
+          '<div class="cnstat"><b>' + ar(R[3] - R[2]) + '</b><span>دروس</span></div>' +
+          '<div class="cnstat"><b>' + R[0] + '</b><span>المستوى</span></div>';
+        sec.appendChild(stats);
+      }
       var row = document.createElement('div');
       row.className = 'cnscroll';
       sec.appendChild(row);
@@ -80,14 +91,14 @@
         b.innerHTML =
           '<div class="cnp-art" style="' + artStyle + '">' +
             (open ? '' : '<span class="cnp-num">' + n + '</span>') +
-            '<span class="cnp-badge">' + L[2] + '</span>' +
-            '<span class="cnp-state">' + (open ? 'متاح' : 'قريبًا') + '</span>' +
-            '<span class="cnp-ribs">' +
+            '<div class="cnp-top">' +
               '<span class="cnp-r1">الدرس ' + ar(n) + '</span>' +
               '<span class="cnp-r2' + (LESSON_WORDS[String(n)] ? '' : ' off') + '">' +
                 (LESSON_WORDS[String(n)] ? ar(LESSON_WORDS[String(n)]) + ' كلمة' : 'مش مكتوب') +
               '</span>' +
-            '</span>' +
+            '</div>' +
+            '<span class="cnp-badge">' + L[2] + '</span>' +
+            (open ? '' : '<span class="cnp-state off">قريبًا</span>') +
           '</div>' +
           '<div class="cnp-title" dir="ltr">' + cardTitle + '</div>' +
           '<div class="cnp-ar">' + L[1] + '</div>';
